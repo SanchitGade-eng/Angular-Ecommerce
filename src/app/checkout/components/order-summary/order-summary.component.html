@@ -1,0 +1,16 @@
+<mat-card class="order-summary">
+  <mat-card-title>Order summary</mat-card-title>
+  <mat-card-content>
+    <ul class="items" *ngIf="showItems">
+      <li *ngFor="let item of items">
+        <span>{{ item.product.name | truncate:24 }} × {{ item.quantity }}</span>
+        <span>{{ item.unitPrice * item.quantity | ecCurrency }}</span>
+      </li>
+    </ul>
+    <div class="row"><span>Subtotal</span><span>{{ subtotal | ecCurrency }}</span></div>
+    <div class="row" *ngIf="discount"><span>Discount</span><span>{{ discount }}%</span></div>
+    <div class="row"><span>Shipping</span><span>{{ shipping | ecCurrency }}</span></div>
+    <div class="row"><span>Tax (18%)</span><span>{{ tax | ecCurrency }}</span></div>
+    <div class="row total"><span>Total</span><strong>{{ grandTotal | ecCurrency }}</strong></div>
+  </mat-card-content>
+</mat-card>

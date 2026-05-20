@@ -1,0 +1,16 @@
+<div class="sidebar-brand">
+  <mat-icon>store</mat-icon>
+  <span>Enterprise Shop</span>
+</div>
+<mat-nav-list>
+  <ng-container *ngFor="let item of navItems">
+    <a
+      mat-list-item
+      *ngIf="!item.adminOnly || (isAdmin$ | async)"
+      [routerLink]="item.route"
+      routerLinkActive="active">
+      <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+      <span matListItemTitle>{{ item.label }}</span>
+    </a>
+  </ng-container>
+</mat-nav-list>

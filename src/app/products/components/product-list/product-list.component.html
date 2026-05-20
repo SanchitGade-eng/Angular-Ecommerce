@@ -1,0 +1,36 @@
+<div class="product-list-page">
+  <header class="page-header">
+    <h1>Products</h1>
+    <mat-slide-toggle [(ngModel)]="useInfiniteScroll" color="primary">Infinite scroll</mat-slide-toggle>
+  </header>
+  <div class="layout">
+    <aside>
+      <app-product-filters [filter]="filter" (filterChange)="onFilterChange($event)"></app-product-filters>
+    </aside>
+    <section
+      class="grid-section"
+      infiniteScroll
+      [infiniteScrollDisabled]="!useInfiniteScroll"
+      (scrolled)="onScroll()">
+      <div class="skeleton-grid" *ngIf="loading && !products.length">
+        <ngx-skeleton-loader *ngFor="let i of [1,2,3,4,5,6,7,8]" [theme]="{ height: '280px', 'border-radius': '8px' }"></ngx-skeleton-loader>
+      </div>
+      <div class="product-grid" *ngIf="products.length">
+        <app-product-card
+          *ngFor="let p of products | paginate: { itemsPerPage: pageSize, currentPage: currentPage, totalItems: total }; trackBy: trackById"
+          [product]="p"
+          [inWishlist]="wishlistIds.includes(p.id)"
+          (addToCart)="addToCart($event)"
+          (toggleWishlist)="onToggleWishlist($event)"
+          (viewDetail)="viewDetail($event)">
+        </app-product-card>
+      </div>
+      <p *ngIf="!loading && !products.length" class="empty">No products match your filters.</p>
+      <pagination-controls
+        *ngIf="!useInfiniteScroll && total > pageSize"
+        (pageChange)="onPageChange($event)"
+        class="pagination">
+      </pagination-controls>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,19 @@
+.product-crud {
+  table {
+    width: 100%;
+  }
+
+  .low {
+    color: #c62828;
+    font-weight: 600;
+  }
+
+  .edit-panel {
+    margin-top: 1.5rem;
+    max-width: 480px;
+
+    .full {
+      width: 100%;
+    }
+  }
+}

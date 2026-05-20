@@ -1,0 +1,42 @@
+.checkout-wizard {
+  h1 {
+    margin-bottom: 1.5rem;
+  }
+
+  .wizard-layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 2rem;
+    align-items: start;
+
+    @media (max-width: 900px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .stepper {
+    background: transparent;
+  }
+
+  .step-actions {
+    margin-top: 1rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .success-card {
+    text-align: center;
+    padding: 2rem;
+
+    mat-icon {
+      font-size: 64px;
+      width: 64px;
+      height: 64px;
+    }
+  }
+
+  .summary-aside {
+    position: sticky;
+    top: 1rem;
+  }
+}

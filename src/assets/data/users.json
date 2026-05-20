@@ -1,0 +1,7 @@
+[
+  {"id":"u001","email":"admin@enterprise.com","password":"Admin@123","firstName":"System","lastName":"Administrator","role":"admin","avatar":"https://i.pravatar.cc/150?u=admin","phone":"+1-555-0100","createdAt":"2023-01-15T08:00:00Z"},
+  {"id":"u002","email":"manager@enterprise.com","password":"Manager@123","firstName":"Sarah","lastName":"Johnson","role":"manager","avatar":"https://i.pravatar.cc/150?u=manager","phone":"+1-555-0101","createdAt":"2023-03-20T10:30:00Z"},
+  {"id":"u003","email":"customer@enterprise.com","password":"Customer@123","firstName":"John","lastName":"Doe","role":"customer","avatar":"https://i.pravatar.cc/150?u=customer","phone":"+1-555-0102","createdAt":"2024-06-01T14:00:00Z"},
+  {"id":"u004","email":"jane.smith@enterprise.com","password":"Jane@123","firstName":"Jane","lastName":"Smith","role":"customer","createdAt":"2024-08-12T09:15:00Z"},
+  {"id":"u005","email":"bob.wilson@enterprise.com","password":"Bob@123","firstName":"Bob","lastName":"Wilson","role":"customer","createdAt":"2024-09-05T16:45:00Z"}
+]

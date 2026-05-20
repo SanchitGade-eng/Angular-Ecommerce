@@ -1,0 +1,12 @@
+<div class="payment-step">
+  <h3>Payment method</h3>
+  <mat-radio-group [(ngModel)]="paymentMethod">
+    <mat-radio-button value="razorpay">Razorpay (simulated)</mat-radio-button>
+    <mat-radio-button value="cod">Cash on delivery</mat-radio-button>
+  </mat-radio-group>
+  <p class="amount">Amount due: <strong>{{ amount | ecCurrency }}</strong></p>
+  <button mat-raised-button color="primary" (click)="pay()" [disabled]="amount <= 0">
+    <mat-icon>payment</mat-icon>
+    {{ paymentMethod === 'cod' ? 'Confirm order' : 'Pay with Razorpay' }}
+  </button>
+</div>

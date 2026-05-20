@@ -1,0 +1,23 @@
+.wishlist-page {
+  h1 {
+    margin-bottom: 1.5rem;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .empty-card {
+    text-align: center;
+    padding: 3rem;
+
+    mat-icon {
+      font-size: 48px;
+      width: 48px;
+      height: 48px;
+      color: #ccc;
+    }
+  }
+}

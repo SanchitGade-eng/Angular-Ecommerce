@@ -1,0 +1,33 @@
+<div class="admin-dashboard">
+  <h1>Admin Dashboard</h1>
+  <p class="date">{{ today }}</p>
+  <div class="stat-cards">
+    <mat-card>
+      <mat-icon>inventory_2</mat-icon>
+      <div>
+        <span class="label">Products</span>
+        <span class="value">{{ productCount }}</span>
+      </div>
+    </mat-card>
+    <mat-card>
+      <mat-icon>receipt_long</mat-icon>
+      <div>
+        <span class="label">Orders</span>
+        <span class="value">{{ orderCount }}</span>
+      </div>
+    </mat-card>
+    <mat-card>
+      <mat-icon>payments</mat-icon>
+      <div>
+        <span class="label">Revenue</span>
+        <span class="value">{{ revenue | ecCurrency }}</span>
+      </div>
+    </mat-card>
+  </div>
+  <nav class="quick-links">
+    <a mat-stroked-button routerLink="/admin/products">Manage products</a>
+    <a mat-stroked-button routerLink="/admin/orders">Orders</a>
+    <a mat-stroked-button routerLink="/admin/analytics">Analytics</a>
+    <a mat-stroked-button routerLink="/admin/inventory">Inventory</a>
+  </nav>
+</div>

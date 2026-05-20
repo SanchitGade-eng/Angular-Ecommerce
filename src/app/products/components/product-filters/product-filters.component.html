@@ -1,0 +1,48 @@
+<mat-card class="filters-card">
+  <mat-card-title>Filters</mat-card-title>
+  <mat-card-content [formGroup]="form">
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Search</mat-label>
+      <input matInput formControlName="search" placeholder="Name, SKU..." />
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Category</mat-label>
+      <mat-select formControlName="category">
+        <mat-option value="">All</mat-option>
+        <mat-option *ngFor="let c of categories" [value]="c">{{ c }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Brand</mat-label>
+      <mat-select formControlName="brand">
+        <mat-option value="">All</mat-option>
+        <mat-option *ngFor="let b of brands" [value]="b">{{ b }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <div class="price-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Min</mat-label>
+        <input matInput type="number" formControlName="minPrice" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Max</mat-label>
+        <input matInput type="number" formControlName="maxPrice" />
+      </mat-form-field>
+    </div>
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Sort by</mat-label>
+      <mat-select formControlName="sortBy">
+        <mat-option *ngFor="let o of sortOptions" [value]="o.value">{{ o.label }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Order</mat-label>
+      <mat-select formControlName="sortOrder">
+        <mat-option value="asc">Ascending</mat-option>
+        <mat-option value="desc">Descending</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <button mat-stroked-button type="button" (click)="clear()">Clear filters</button>
+  </mat-card-content>
+</mat-card>

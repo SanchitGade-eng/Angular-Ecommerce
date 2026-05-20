@@ -1,0 +1,14 @@
+.address-form {
+  .full {
+    width: 100%;
+  }
+
+  .row {
+    display: flex;
+    gap: 1rem;
+
+    mat-form-field {
+      flex: 1;
+    }
+  }
+}

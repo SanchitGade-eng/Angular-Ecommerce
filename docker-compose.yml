@@ -1,0 +1,8 @@
+version: '3.8'
+services:
+  enterprise-ecommerce:
+    build: .
+    ports:
+      - '4200:80'
+    container_name: enterprise-ecommerce-ui
+    restart: unless-stopped

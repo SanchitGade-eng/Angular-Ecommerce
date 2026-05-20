@@ -1,0 +1,18 @@
+<div class="analytics-page">
+  <h1>Analytics</h1>
+  <div class="charts" *ngIf="!loading">
+    <mat-card>
+      <mat-card-title>Revenue</mat-card-title>
+      <canvas baseChart type="line" [data]="revenueChart" [options]="revenueOptions"></canvas>
+    </mat-card>
+    <mat-card>
+      <mat-card-title>Orders</mat-card-title>
+      <canvas baseChart type="bar" [data]="ordersChart" [options]="ordersOptions"></canvas>
+    </mat-card>
+    <mat-card>
+      <mat-card-title>Categories</mat-card-title>
+      <canvas baseChart type="doughnut" [data]="categoryChart" [options]="categoryOptions"></canvas>
+    </mat-card>
+  </div>
+  <mat-spinner *ngIf="loading"></mat-spinner>
+</div>

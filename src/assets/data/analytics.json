@@ -1,0 +1,9 @@
+{
+  "revenue": {"labels":["Jan","Feb","Mar","Apr","May","Jun"],"data":[42000,38500,51200,47800,55300,62100]},
+  "orders": {"labels":["Jan","Feb","Mar","Apr","May","Jun"],"data":[320,290,410,380,445,502]},
+  "categories": {"labels":["Electronics","Accessories","Furniture","Audio","Office"],"data":[45,22,15,10,8]},
+  "inventoryAlerts": [
+    {"sku":"ENT-DSK-006","name":"Standing Desk Electric","stock":25,"threshold":30},
+    {"sku":"ENT-PRT-011","name":"Laser Printer Enterprise","stock":40,"threshold":50}
+  ]
+}

@@ -1,0 +1,43 @@
+<mat-toolbar color="primary" class="app-header">
+  <button mat-icon-button (click)="toggleMenu.emit()" aria-label="Toggle menu">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <a routerLink="/products" class="brand">Enterprise Commerce</a>
+  <span class="spacer"></span>
+  <button mat-icon-button routerLink="/products" matTooltip="Products">
+    <mat-icon>storefront</mat-icon>
+  </button>
+  <button mat-icon-button (click)="openCart.emit()" matTooltip="Cart" class="cart-btn">
+    <mat-icon
+      [matBadge]="(cartCount$ | async) || 0"
+      matBadgeColor="accent"
+      [matBadgeHidden]="!(cartCount$ | async)">
+      shopping_cart
+    </mat-icon>
+  </button>
+  <ng-container *ngIf="isAuthenticated$ | async; else guest">
+    <button mat-button [matMenuTriggerFor]="userMenu">
+      <mat-icon>account_circle</mat-icon>
+      {{ (user$ | async)?.firstName }}
+    </button>
+    <mat-menu #userMenu="matMenu">
+      <button
+        mat-menu-item
+        routerLink="/admin"
+        *ngIf="(user$ | async)?.role === 'admin' || (user$ | async)?.role === 'manager'">
+        <mat-icon>admin_panel_settings</mat-icon> Admin
+      </button>
+      <button mat-menu-item routerLink="/products/wishlist">
+        <mat-icon>favorite</mat-icon> Wishlist
+      </button>
+      <mat-divider></mat-divider>
+      <button mat-menu-item (click)="onLogout()">
+        <mat-icon>logout</mat-icon> Logout
+      </button>
+    </mat-menu>
+  </ng-container>
+  <ng-template #guest>
+    <a mat-button routerLink="/auth/login">Login</a>
+    <a mat-raised-button color="accent" routerLink="/auth/register">Register</a>
+  </ng-template>
+</mat-toolbar>

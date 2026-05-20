@@ -1,0 +1,17 @@
+.filters-card {
+  position: sticky;
+  top: 1rem;
+}
+
+.full {
+  width: 100%;
+}
+
+.price-row {
+  display: flex;
+  gap: 0.5rem;
+
+  mat-form-field {
+    flex: 1;
+  }
+}

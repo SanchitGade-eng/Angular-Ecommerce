@@ -1,0 +1,46 @@
+<div class="checkout-wizard" *ngIf="hasItems">
+  <h1>Checkout</h1>
+  <div class="wizard-layout">
+    <mat-stepper linear #stepper orientation="vertical" class="stepper">
+      <mat-step label="Shipping address" [completed]="!!address">
+        <ng-template matStepContent>
+          <app-address-form (addressValid)="onAddress($event)"></app-address-form>
+          <div class="step-actions">
+            <button mat-raised-button color="primary" matStepperNext [disabled]="!address">Continue</button>
+          </div>
+        </ng-template>
+      </mat-step>
+      <mat-step label="Review order">
+        <ng-template matStepContent>
+          <app-order-summary></app-order-summary>
+          <div class="step-actions">
+            <button mat-button matStepperPrevious>Back</button>
+            <button mat-raised-button color="primary" matStepperNext>Continue to payment</button>
+          </div>
+        </ng-template>
+      </mat-step>
+      <mat-step label="Payment">
+        <ng-template matStepContent>
+          <app-order-summary #summaryComp></app-order-summary>
+          <app-payment-step [amount]="summaryComp.grandTotal" (paymentComplete)="onPaymentComplete($event)"></app-payment-step>
+          <div class="step-actions">
+            <button mat-button matStepperPrevious>Back</button>
+          </div>
+        </ng-template>
+      </mat-step>
+      <mat-step label="Confirmation">
+        <ng-template matStepContent>
+          <mat-card class="success-card" *ngIf="paymentDone">
+            <mat-icon color="primary">check_circle</mat-icon>
+            <h2>Order placed successfully!</h2>
+            <p>Transaction: {{ transactionId }}</p>
+            <button mat-raised-button color="primary" (click)="finish()">Continue shopping</button>
+          </mat-card>
+        </ng-template>
+      </mat-step>
+    </mat-stepper>
+    <aside class="summary-aside">
+      <app-order-summary></app-order-summary>
+    </aside>
+  </div>
+</div>

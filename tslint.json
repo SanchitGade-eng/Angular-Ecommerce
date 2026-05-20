@@ -1,0 +1,20 @@
+{
+  "extends": "tslint:recommended",
+  "rulesDirectory": ["codelyzer"],
+  "rules": {
+    "component-class-suffix": true,
+    "directive-class-suffix": true,
+    "no-console": [true, "debug", "info", "time", "timeEnd", "trace"],
+    "no-empty": false,
+    "no-inferrable-types": false,
+    "no-non-null-assertion": false,
+    "no-redundant-jsdoc": true,
+    "no-switch-case-fall-through": true,
+    "typedef-whitespace": false,
+    "variable-name": [false, "ban-keywords", "check-format", "allow-leading-underscore", "allow-pascal-case"],
+    "whitespace": false
+  },
+  "linterOptions": {
+    "exclude": ["node_modules/**", "dist/**"]
+  }
+}

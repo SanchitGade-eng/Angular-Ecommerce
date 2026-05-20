@@ -1,0 +1,18 @@
+.user-management {
+  table {
+    width: 100%;
+  }
+
+  .role-badge {
+    text-transform: capitalize;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    background: #e3f2fd;
+    font-size: 0.8rem;
+
+    &.admin {
+      background: #fce4ec;
+      color: #c62828;
+    }
+  }
+}

@@ -1,0 +1,16 @@
+.payment-step {
+  h3 {
+    margin-bottom: 1rem;
+  }
+
+  mat-radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .amount {
+    margin: 1rem 0;
+  }
+}

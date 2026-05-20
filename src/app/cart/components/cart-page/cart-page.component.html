@@ -1,0 +1,62 @@
+<div class="cart-page">
+  <h1>Shopping Cart</h1>
+  <div class="cart-layout" *ngIf="items.length; else empty">
+    <mat-card class="items-card">
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Total</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of items">
+            <td class="product-cell">
+              <img [src]="item.product.images[0]" [alt]="item.product.name" />
+              <span>{{ item.product.name }}</span>
+            </td>
+            <td>{{ item.unitPrice | ecCurrency }}</td>
+            <td>
+              <button mat-icon-button (click)="updateQty(item.productId, item.quantity - 1)" [disabled]="item.quantity <= 1">
+                <mat-icon>remove</mat-icon>
+              </button>
+              {{ item.quantity }}
+              <button mat-icon-button (click)="updateQty(item.productId, item.quantity + 1)">
+                <mat-icon>add</mat-icon>
+              </button>
+            </td>
+            <td>{{ item.unitPrice * item.quantity | ecCurrency }}</td>
+            <td>
+              <button mat-icon-button color="warn" (click)="remove(item.productId)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </mat-card>
+    <mat-card class="summary-card">
+      <h3>Order summary</h3>
+      <div class="row"><span>Subtotal</span><span>{{ subtotal | ecCurrency }}</span></div>
+      <div class="row" *ngIf="discount"><span>Discount ({{ discount }}%)</span><span>-</span></div>
+      <div class="row total"><span>Total</span><strong>{{ total | ecCurrency }}</strong></div>
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Coupon code</mat-label>
+        <input matInput [(ngModel)]="couponInput" placeholder="SAVE10" />
+        <button matSuffix mat-button (click)="applyCouponCode()">Apply</button>
+      </mat-form-field>
+      <p class="coupon-applied" *ngIf="couponCode">Applied: {{ couponCode }}</p>
+      <p class="error" *ngIf="error">{{ error }}</p>
+      <button mat-raised-button color="primary" class="full" (click)="checkout()">Proceed to checkout</button>
+    </mat-card>
+  </div>
+  <ng-template #empty>
+    <mat-card class="empty">
+      <p>Your cart is empty.</p>
+      <a mat-raised-button color="primary" routerLink="/products">Continue shopping</a>
+    </mat-card>
+  </ng-template>
+</div>

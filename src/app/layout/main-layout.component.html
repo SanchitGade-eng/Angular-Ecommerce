@@ -1,0 +1,17 @@
+<mat-sidenav-container class="layout-container">
+  <mat-sidenav class="app-sidenav" [mode]="'side'" [opened]="sidebarOpen">
+    <app-sidebar></app-sidebar>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="main-content">
+    <app-header (toggleMenu)="toggleSidebar()" (openCart)="openCart()"></app-header>
+    <main class="page-content">
+      <router-outlet></router-outlet>
+    </main>
+    <app-footer></app-footer>
+  </mat-sidenav-content>
+
+  <mat-sidenav class="cart-drawer" position="end" [opened]="cartOpen" (closedStart)="closeCart()">
+    <app-cart-sidebar (close)="closeCart()"></app-cart-sidebar>
+  </mat-sidenav>
+</mat-sidenav-container>

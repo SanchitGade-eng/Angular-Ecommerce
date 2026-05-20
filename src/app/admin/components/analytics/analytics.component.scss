@@ -1,0 +1,15 @@
+.analytics-page {
+  .charts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+
+    mat-card {
+      padding: 1rem;
+    }
+
+    canvas {
+      max-height: 280px;
+    }
+  }
+}
