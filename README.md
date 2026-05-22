@@ -135,6 +135,18 @@ Tests intentionally use **legacy patterns** for Jest migration practice:
 | products | list, filters, wishlist |
 | orders | orders, payment processing |
 
+## Angular 15 → 21 Migration Program
+
+This repo is upgraded **one major version at a time** to [GitHub main](https://github.com/SanchitGade-eng/Angular-Ecommerce), with tags `angular-15-baseline` … `angular-21`.
+
+| Document | Description |
+|----------|-------------|
+| [docs/migration/README.md](docs/migration/README.md) | Migration hub & agent roster |
+| [docs/migration/PROGRAM-incremental-migration-15-to-21.md](docs/migration/PROGRAM-incremental-migration-15-to-21.md) | Git workflow + BMAD agent pipeline |
+| [docs/migration/MASTER-angular-15-to-21-migration.md](docs/migration/MASTER-angular-15-to-21-migration.md) | Consolidated migration bible |
+
+**Current version:** Angular 15 — next step: v16 on branch `migration/angular-16`.
+
 ## License
 
 Internal enterprise migration training project.

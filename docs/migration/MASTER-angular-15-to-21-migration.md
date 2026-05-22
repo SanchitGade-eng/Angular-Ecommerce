@@ -1,0 +1,221 @@
+# Master Migration Documentation: Angular 15 → 21
+
+**Project:** Enterprise E-Commerce  
+**Repository:** [SanchitGade-eng/Angular-Ecommerce](https://github.com/SanchitGade-eng/Angular-Ecommerce)  
+**Document owner:** Paige (Technical Writer) — maintained after each version merge  
+**Status:** 🟡 In progress (baseline v15 established)
+
+---
+
+## Document control
+
+| Field | Value |
+|-------|--------|
+| First baseline tag | `angular-15-baseline` |
+| Target end state | Angular 21 on `main` |
+| Program guide | [PROGRAM-incremental-migration-15-to-21.md](./PROGRAM-incremental-migration-15-to-21.md) |
+| Last updated | 2026-05-22 |
+| Last merged version | 15 (baseline) |
+
+---
+
+## 1. Executive summary
+
+<!-- Paige: Update after v21 merge -->
+
+Enterprise E-Commerce is a **frontend-only Angular enterprise app** used as a **migration learning codebase**. The program upgrades **one major Angular version at a time**, merging each to [GitHub main](https://github.com/SanchitGade-eng/Angular-Ecommerce) with immutable tags (`angular-15-baseline` … `angular-21`).
+
+**Approach:** Incremental merges + BMAD agent pipeline (Analyst → Architect → Dev → QA → Docs) per version.
+
+**Outcome (target):** Production build, tests, and lint green on Angular 21 with full audit trail under `docs/migration/versions/`.
+
+---
+
+## 2. Architecture & constraints (constant)
+
+| Constraint | Decision |
+|------------|----------|
+| Migration style | One major version per `main` merge |
+| Initial architecture | NgModule + lazy features + NgRx |
+| Bootstrap (v15–16) | `platformBrowserDynamic` + `AppModule` |
+| Install | `npm install --legacy-peer-deps` (ZXing peers) |
+| Testing (v15–16) | Jasmine + Karma |
+| State | NgRx Store + Effects (auth, cart, products, orders) |
+
+---
+
+## 3. Version matrix
+
+| Version | Tag | Merge date | Branch | Build | Tests | Lint | Docs pack |
+|---------|-----|------------|--------|-------|-------|------|-----------|
+| 15 | `angular-15-baseline` | — | `main` | ✅ | ✅ | ⚠️ ESLint peers | [v15-baseline](./versions/v15-baseline/) |
+| 16 | `angular-16` | _TBD_ | `migration/angular-16` | ⏳ | ⏳ | ⏳ | [v16](./versions/v16/) |
+| 17 | `angular-17` | _TBD_ | `migration/angular-17` | ⏳ | ⏳ | ⏳ | [v17](./versions/v17/) |
+| 18 | `angular-18` | _TBD_ | `migration/angular-18` | ⏳ | ⏳ | ⏳ | [v18](./versions/v18/) |
+| 19 | `angular-19` | _TBD_ | `migration/angular-19` | ⏳ | ⏳ | ⏳ | [v19](./versions/v19/) |
+| 20 | `angular-20` | _TBD_ | `migration/angular-20` | ⏳ | ⏳ | ⏳ | [v20](./versions/v20/) |
+| 21 | `angular-21` | _TBD_ | `migration/angular-21` | ⏳ | ⏳ | ⏳ | [v21](./versions/v21/) |
+
+---
+
+## 4. Dependency evolution timeline
+
+| Package | v15 | v16 | v17 | v18 | v19 | v20 | v21 |
+|---------|-----|-----|-----|-----|-----|-----|-----|
+| `@angular/core` | 15.2.x | _TBD_ | | | | | |
+| `@angular/material` | 15.2.x | _TBD_ | | | | | |
+| `@ngrx/store` | 15.4.x | _TBD_ | | | | | |
+| `zone.js` | 0.12.x | _TBD_ | | | | | |
+| `typescript` | 4.9.x | _TBD_ | | | | | |
+| `ngx-image-zoom` | 2.1.0 | _TBD_ | | | | | |
+| `ng2-charts` | 4.1.1 | _TBD_ | | | | | |
+
+_Paige: Append row after each merge from `05-docs-release-notes.md`._
+
+---
+
+## 5. Per-version migration chapters
+
+### 5.1 Angular 15 — Baseline
+
+**Role:** Reference state on [GitHub](https://github.com/SanchitGade-eng/Angular-Ecommerce) before incremental program.
+
+**Summary:**
+
+- NgModule architecture, 31 components, 18 modules
+- Intentional tech debt (dual lint, Karma legacy, moment CJS, constructor app init)
+- Tag: `angular-15-baseline`
+
+**Artifacts:** [versions/v15-baseline/](./versions/v15-baseline/)
+
+---
+
+### 5.2 Angular 15 → 16
+
+<!-- Fill after v16 merge from versions/v16/*.md -->
+
+| Agent | Artifact | Status |
+|-------|----------|--------|
+| Mary 📊 | [01-analyst-risk-report.md](./versions/v16/01-analyst-risk-report.md) | ✅ Draft |
+| Winston 🏗️ | [02-architect-strategy.md](./versions/v16/02-architect-strategy.md) | ✅ Draft |
+| Amelia 💻 | [03-dev-implementation-log.md](./versions/v16/03-dev-implementation-log.md) | ⏳ |
+| Quinn 🧪 | [04-qa-validation-report.md](./versions/v16/04-qa-validation-report.md) | ⏳ |
+| Paige 📚 | [05-docs-release-notes.md](./versions/v16/05-docs-release-notes.md) | ⏳ |
+
+**Key risks (analyst):** ngx-image-zoom, ng2-charts, ngx-* v16 alignment, ESLint 8, zone.js 0.13.
+
+**Strategy (architect):** Six phased PRs; spike image zoom; defer standalone/Jest.
+
+**Breaking changes applied:** _TBD after dev_
+
+**Validation summary:** _TBD after QA_
+
+**Release notes:** _TBD after docs_
+
+---
+
+### 5.3 Angular 16 → 17
+
+_Status: Not started. Template in [versions/v17/README.md](./versions/v17/README.md)._
+
+---
+
+### 5.4 Angular 17 → 18
+
+_Status: Not started._
+
+---
+
+### 5.5 Angular 18 → 19
+
+_Status: Not started._
+
+---
+
+### 5.6 Angular 19 → 20
+
+_Status: Not started._
+
+---
+
+### 5.7 Angular 20 → 21
+
+_Status: Not started._
+
+---
+
+## 6. Cross-cutting decisions (ADR index)
+
+| ID | Title | Version introduced | Doc |
+|----|-------|-------------------|-----|
+| ADR-001 | One major version per merge | Program | [PROGRAM](./PROGRAM-incremental-migration-15-to-21.md) |
+| ADR-002 | Git tags per Angular major | Program | [PROGRAM](./PROGRAM-incremental-migration-15-to-21.md) |
+| ADR-003 | Keep NgModule bootstrap (v16) | 16 | [v16 architect](./versions/v16/02-architect-strategy.md) |
+| ADR-004 | ngx-image-zoom spike/replace | 16 | [v16 analyst](./versions/v16/01-analyst-risk-report.md) |
+
+---
+
+## 7. Testing strategy across versions
+
+| Phase | v15–16 | v17+ (planned) |
+|-------|--------|----------------|
+| Unit | Karma + Jasmine | Reassess at v19+ |
+| CI gate | `npm run test:ci` | Same until changed |
+| Manual smoke | Auth, products, cart, checkout, scanner, admin | Repeat every version |
+| E2E | Optional via `bmad-qa-generate-e2e-tests` | Consider after v17 |
+
+**Standard smoke:** See [templates/version-playbook-template.md](./templates/version-playbook-template.md#qa-smoke-checklist).
+
+---
+
+## 8. Rollback & recovery
+
+| Scenario | Action |
+|----------|--------|
+| Bad merge on `main` | `git revert` merge commit; redeploy previous tag |
+| Need to inspect v15 | `git checkout angular-15-baseline` |
+| Compare two versions | `git diff angular-16..angular-17` |
+
+---
+
+## 9. Lessons learned
+
+<!-- Add bullets after each version — what surprised us, what to repeat -->
+
+### After v16
+
+- _TBD_
+
+### After v21 (final retrospective)
+
+- _TBD_
+
+---
+
+## 10. Appendix
+
+### A. Agent skill paths
+
+| Agent | Skill path |
+|-------|------------|
+| Mary | `.agents/skills/bmad-agent-analyst/SKILL.md` |
+| Winston | `.agents/skills/bmad-agent-architect/SKILL.md` |
+| Amelia | `.agents/skills/bmad-agent-dev/SKILL.md` |
+| Quinn | `.agents/skills/bmad-qa-generate-e2e-tests/SKILL.md` |
+| Paige | `.agents/skills/bmad-agent-tech-writer/SKILL.md` |
+
+### B. External references
+
+- [Angular Update Guide](https://angular.dev/update-guide)
+- [Repository](https://github.com/SanchitGade-eng/Angular-Ecommerce)
+
+### C. Glossary
+
+| Term | Meaning |
+|------|---------|
+| Gate | build:prod + test:ci + lint + smoke |
+| Version pack | Five files under `docs/migration/versions/vNN/` |
+
+---
+
+*This document is the single source of truth for the 15→21 program. Update section 3 matrix and chapter 5.x after every merge.*
