@@ -1,6 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { ProductCardComponent } from './product-card.component';
+import { TruncatePipe } from '../../pipes/truncate.pipe';
+import { CurrencyFormatPipe } from '../../pipes/currency-format.pipe';
+import { HighlightDirective } from '../../directives/highlight.directive';
 
 describe('ProductCardComponent', () => {
   let component: ProductCardComponent;
@@ -8,7 +11,7 @@ describe('ProductCardComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ProductCardComponent],
+      declarations: [ProductCardComponent, TruncatePipe, CurrencyFormatPipe, HighlightDirective],
       schemas: [NO_ERRORS_SCHEMA] // Legacy: suppress child component deps
     }).compileComponents();
 

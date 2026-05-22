@@ -12,6 +12,6 @@
   </mat-sidenav-content>
 
   <mat-sidenav class="cart-drawer" position="end" [opened]="cartOpen" (closedStart)="closeCart()">
-    <app-cart-sidebar (close)="closeCart()"></app-cart-sidebar>
+    <app-cart-sidebar (sidebarClose)="closeCart()"></app-cart-sidebar>
   </mat-sidenav>
 </mat-sidenav-container>

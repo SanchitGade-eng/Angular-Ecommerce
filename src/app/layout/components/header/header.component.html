@@ -11,7 +11,7 @@
     <mat-icon
       [matBadge]="(cartCount$ | async) || 0"
       matBadgeColor="accent"
-      [matBadgeHidden]="!(cartCount$ | async)">
+      [matBadgeHidden]="((cartCount$ | async) ?? 0) === 0">
       shopping_cart
     </mat-icon>
   </button>

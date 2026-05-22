@@ -45,7 +45,7 @@ Optional: `bmad-code-review` after dev, before merge.
 | Version | Branch | Tag (after merge) | Status |
 |---------|--------|-------------------|--------|
 | 15 | `main` (baseline) | `angular-15-baseline` | ✅ On GitHub |
-| 16 | `migration/angular-16` | `angular-16` | 📋 Planned |
+| 16 | `migration/angular-16` | `angular-16` | ✅ Ready to merge |
 | 17 | `migration/angular-17` | `angular-17` | ⏳ |
 | 18 | `migration/angular-18` | `angular-18` | ⏳ |
 | 19 | `migration/angular-19` | `angular-19` | ⏳ |

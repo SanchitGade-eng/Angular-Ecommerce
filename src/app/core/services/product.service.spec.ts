@@ -1,10 +1,43 @@
-import { TestBed } from '@angular/core/testing';
-import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { TestBed, fakeAsync, tick } from '@angular/core/testing';
+import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { ProductService } from './product.service';
 import { MockApiService } from './mock-api.service';
+import { environment } from '../../../environments/environment';
 
 describe('ProductService', () => {
   let service: ProductService;
+  let httpMock: HttpTestingController;
+
+  const products = [
+    {
+      id: 'p001',
+      sku: 'ENT-LAP-001',
+      name: 'Enterprise Pro Laptop 15',
+      description: 'High-performance business laptop',
+      price: 1299.99,
+      category: 'Electronics',
+      brand: 'TechCorp',
+      stock: 45,
+      rating: 4.6,
+      reviewCount: 128,
+      images: ['img.jpg'],
+      tags: ['laptop']
+    },
+    {
+      id: 'p002',
+      sku: 'ENT-MON-002',
+      name: 'UltraWide Monitor 34',
+      description: '34-inch curved display',
+      price: 599.99,
+      category: 'Electronics',
+      brand: 'ViewMax',
+      stock: 120,
+      rating: 4.4,
+      reviewCount: 89,
+      images: ['img.jpg'],
+      tags: ['monitor']
+    }
+  ];
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -12,28 +45,40 @@ describe('ProductService', () => {
       providers: [ProductService, MockApiService]
     });
     service = TestBed.inject(ProductService);
+    httpMock = TestBed.inject(HttpTestingController);
   });
 
-  it('should load products', (done) => {
+  afterEach(() => {
+    httpMock.verify();
+  });
+
+  it('should load products', fakeAsync(() => {
+    let count = 0;
     service.getProducts().subscribe((res) => {
-      expect(res.items.length).toBeGreaterThan(0);
-      expect(res.total).toBeGreaterThan(0);
-      done();
+      count = res.items.length;
     });
-  });
+    httpMock.expectOne('assets/data/products.json').flush(products);
+    tick(environment.mockDelay);
+    expect(count).toBeGreaterThan(0);
+  }));
 
-  it('should filter by search', (done) => {
+  it('should filter by search', fakeAsync(() => {
+    let names: string[] = [];
     service.getProducts({ search: 'Laptop' }).subscribe((res) => {
-      expect(res.items.every((p) => p.name.toLowerCase().includes('laptop') || p.description.toLowerCase().includes('laptop'))).toBeTrue();
-      done();
+      names = res.items.map((p) => p.name);
     });
-  });
+    httpMock.expectOne('assets/data/products.json').flush(products);
+    tick(environment.mockDelay);
+    expect(names.every((n) => n.toLowerCase().includes('laptop'))).toBeTrue();
+  }));
 
-  // Fragile: depends on mock data order
-  it('should get product by id p001', (done) => {
+  it('should get product by id p001', fakeAsync(() => {
+    let sku = '';
     service.getProductById('p001').subscribe((p) => {
-      expect(p.sku).toBe('ENT-LAP-001');
-      done();
+      sku = p.sku;
     });
-  });
+    httpMock.expectOne('assets/data/products.json').flush(products);
+    tick(environment.mockDelay);
+    expect(sku).toBe('ENT-LAP-001');
+  }));
 });

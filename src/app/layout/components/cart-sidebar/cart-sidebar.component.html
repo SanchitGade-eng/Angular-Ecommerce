@@ -1,7 +1,7 @@
 <div class="cart-sidebar">
   <div class="cart-sidebar-header">
     <h3>Your Cart</h3>
-    <button mat-icon-button (click)="close.emit()"><mat-icon>close</mat-icon></button>
+    <button mat-icon-button (click)="sidebarClose.emit()"><mat-icon>close</mat-icon></button>
   </div>
   <div class="cart-items" *ngIf="(items$ | async)?.length; else empty">
     <div class="cart-item" *ngFor="let item of items$ | async">

@@ -15,7 +15,7 @@
 | Target end state | Angular 21 on `main` |
 | Program guide | [PROGRAM-incremental-migration-15-to-21.md](./PROGRAM-incremental-migration-15-to-21.md) |
 | Last updated | 2026-05-22 |
-| Last merged version | 15 (baseline) |
+| Last merged version | 16 (on branch `migration/angular-16`, pending merge) |
 
 ---
 
@@ -49,7 +49,7 @@ Enterprise E-Commerce is a **frontend-only Angular enterprise app** used as a **
 | Version | Tag | Merge date | Branch | Build | Tests | Lint | Docs pack |
 |---------|-----|------------|--------|-------|-------|------|-----------|
 | 15 | `angular-15-baseline` | — | `main` | ✅ | ✅ | ⚠️ ESLint peers | [v15-baseline](./versions/v15-baseline/) |
-| 16 | `angular-16` | _TBD_ | `migration/angular-16` | ⏳ | ⏳ | ⏳ | [v16](./versions/v16/) |
+| 16 | `angular-16` | _TBD_ | `migration/angular-16` | ✅ | ✅ | ✅ | [v16](./versions/v16/) |
 | 17 | `angular-17` | _TBD_ | `migration/angular-17` | ⏳ | ⏳ | ⏳ | [v17](./versions/v17/) |
 | 18 | `angular-18` | _TBD_ | `migration/angular-18` | ⏳ | ⏳ | ⏳ | [v18](./versions/v18/) |
 | 19 | `angular-19` | _TBD_ | `migration/angular-19` | ⏳ | ⏳ | ⏳ | [v19](./versions/v19/) |
