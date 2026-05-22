@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Resolve, ActivatedRouteSnapshot } from '@angular/router';
+import { ActivatedRouteSnapshot } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { Observable, of } from 'rxjs';
 import { Product } from '../../models';
@@ -8,7 +8,7 @@ import { selectSelectedProduct } from '../../store/products/products.selectors';
 import { filter, take, map } from 'rxjs/operators';
 
 @Injectable({ providedIn: 'root' })
-export class ProductDetailResolver implements Resolve<Product | null> {
+export class ProductDetailResolver  {
   constructor(private store: Store) {}
 
   resolve(route: ActivatedRouteSnapshot): Observable<Product | null> {

@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
-import { CanActivate, Router, UrlTree } from '@angular/router';
+import { Router, UrlTree } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 import { map, take } from 'rxjs/operators';
 import { selectIsAdmin, selectIsAuthenticated } from '../../store/auth/auth.selectors';
 
 @Injectable({ providedIn: 'root' })
-export class AdminGuard implements CanActivate {
+export class AdminGuard  {
   constructor(private store: Store, private router: Router) {}
 
   canActivate(): Observable<boolean | UrlTree> {
@@ -24,7 +24,7 @@ export class AdminGuard implements CanActivate {
 
 // Legacy pattern: separate check in component — guard only checks auth
 @Injectable({ providedIn: 'root' })
-export class RoleGuard implements CanActivate {
+export class RoleGuard  {
   constructor(private store: Store, private router: Router) {}
 
   canActivate(): Observable<boolean | UrlTree> {

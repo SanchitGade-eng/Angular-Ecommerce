@@ -17,7 +17,7 @@ import {
   styleUrls: ['./cart-sidebar.component.scss']
 })
 export class CartSidebarComponent {
-  @Output() close = new EventEmitter<void>();
+  @Output() sidebarClose = new EventEmitter<void>();
 
   items$: Observable<CartItem[]>;
   subtotal$: Observable<number>;
@@ -40,12 +40,12 @@ export class CartSidebarComponent {
   }
 
   goToCart(): void {
-    this.close.emit();
+    this.sidebarClose.emit();
     this.router.navigate(['/cart']);
   }
 
   goToCheckout(): void {
-    this.close.emit();
+    this.sidebarClose.emit();
     this.router.navigate(['/checkout']);
   }
 }
