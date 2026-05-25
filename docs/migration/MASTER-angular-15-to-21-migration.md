@@ -50,7 +50,7 @@ Enterprise E-Commerce is a **frontend-only Angular enterprise app** used as a **
 |---------|-----|------------|--------|-------|-------|------|-----------|
 | 15 | `angular-15-baseline` | — | `main` | ✅ | ✅ | ⚠️ ESLint peers | [v15-baseline](./versions/v15-baseline/) |
 | 16 | `angular-16` | _TBD_ | `migration/angular-16` | ✅ | ✅ | ✅ | [v16](./versions/v16/) |
-| 17 | `angular-17` | _TBD_ | `migration/angular-17` | ⏳ | ⏳ | ⏳ | [v17](./versions/v17/) |
+| 17 | `angular-17` | _TBD_ | `migration/angular-17` | ✅ | ✅ | ✅ | [v17](./versions/v17/) |
 | 18 | `angular-18` | _TBD_ | `migration/angular-18` | ✅ | ✅ | ✅ | [v18](./versions/v18/) |
 | 19 | `angular-19` | _TBD_ | `migration/angular-19` | ⏳ | ⏳ | ⏳ | [v19](./versions/v19/) |
 | 20 | `angular-20` | _TBD_ | `migration/angular-20` | ⏳ | ⏳ | ⏳ | [v20](./versions/v20/) |
@@ -98,25 +98,49 @@ _Paige: Append row after each merge from `05-docs-release-notes.md`._
 |-------|----------|--------|
 | Mary 📊 | [01-analyst-risk-report.md](./versions/v16/01-analyst-risk-report.md) | ✅ Draft |
 | Winston 🏗️ | [02-architect-strategy.md](./versions/v16/02-architect-strategy.md) | ✅ Draft |
-| Amelia 💻 | [03-dev-implementation-log.md](./versions/v16/03-dev-implementation-log.md) | ⏳ |
-| Quinn 🧪 | [04-qa-validation-report.md](./versions/v16/04-qa-validation-report.md) | ⏳ |
-| Paige 📚 | [05-docs-release-notes.md](./versions/v16/05-docs-release-notes.md) | ⏳ |
+| Amelia 💻 | [03-dev-implementation-log.md](./versions/v16/03-dev-implementation-log.md) | ✅ |
+| Quinn 🧪 | [04-qa-validation-report.md](./versions/v16/04-qa-validation-report.md) | ✅ |
+| Paige 📚 | [05-docs-release-notes.md](./versions/v16/05-docs-release-notes.md) | ✅ |
 
 **Key risks (analyst):** ngx-image-zoom, ng2-charts, ngx-* v16 alignment, ESLint 8, zone.js 0.13.
 
-**Strategy (architect):** Six phased PRs; spike image zoom; defer standalone/Jest.
+**Strategy (architect):** Six phased PRs; co-update `@angular-eslint@16` with CLI; defer standalone/Jest.
 
-**Breaking changes applied:** _TBD after dev_
+**Breaking changes applied:** Angular 16.2, Material 16, NgRx/ngx 16, ESLint 8, zone 0.13; `sidebarClose`, test HTTP flush fixes.
 
-**Validation summary:** _TBD after QA_
+**Validation summary:** `build:prod` ✅ · `test:ci` 28/28 ✅ · `lint` 0 errors ✅
 
-**Release notes:** _TBD after docs_
+**Release notes:** See [versions/v16/05-docs-release-notes.md](./versions/v16/05-docs-release-notes.md)
 
 ---
 
 ### 5.3 Angular 16 → 17
 
-_Status: Not started. Template in [versions/v17/README.md](./versions/v17/README.md)._
+| Agent | Artifact | Status |
+|-------|----------|--------|
+| Mary 📊 | [01-analyst-risk-report.md](./versions/v17/01-analyst-risk-report.md) | ✅ |
+| Winston 🏗️ | [02-architect-strategy.md](./versions/v17/02-architect-strategy.md) | ✅ |
+| Amelia 💻 | [03-dev-implementation-log.md](./versions/v17/03-dev-implementation-log.md) | ✅ |
+| Quinn 🧪 | [04-qa-validation-report.md](./versions/v17/04-qa-validation-report.md) | ✅ |
+| Paige 📚 | [05-docs-release-notes.md](./versions/v17/05-docs-release-notes.md) | ✅ |
+
+**Branch / tag:** `migration/angular-17` → `angular-17`  
+**PR:** https://github.com/SanchitGade-eng/Angular-Ecommerce/pull/new/migration/angular-17
+
+**Key risks (analyst):** @angular-eslint peer lock (same as 15→16), TypeScript 5.4 + zone.js 0.14, ngx/NgRx v17 alignment.
+
+**Strategy (architect):** Co-update `@angular-eslint/schematics@17` with core/cli; manual NgRx 17; defer application builder and control-flow migration.
+
+**Breaking changes applied:**
+
+- Angular **17.3.x**, Material **17.3.x**, NgRx **17.2.x**
+- TypeScript **4.9 → 5.4.5**, zone.js **0.13 → 0.14.10**
+- `@angular-eslint` **17.5.3**, ngx-spinner/mask/infinite-scroll **17.x**
+- Lint fixes: `sidebarClose` output, header async badge; HTTP test specs stabilized
+
+**Validation summary:** `build:prod` ✅ · `test:ci` 28/28 ✅ · `lint` 0 errors ✅
+
+**Release notes:** See [05-docs-release-notes.md](./versions/v17/05-docs-release-notes.md)
 
 ---
 
