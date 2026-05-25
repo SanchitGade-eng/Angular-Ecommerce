@@ -1,4 +1,4 @@
-# Enterprise E-Commerce (Angular 16)
+# Enterprise E-Commerce (Angular 17)
 
 Production-style **frontend-only** Angular 15 enterprise application built for **Angular 15 → Angular 21 migration** learning. Includes intentional technical debt, legacy patterns, Jasmine/Karma tests, and many third-party libraries.
 
@@ -6,7 +6,7 @@ Production-style **frontend-only** Angular 15 enterprise application built for *
 
 | Layer | Technology |
 |-------|------------|
-| Framework | Angular 16, TypeScript 4.9 |
+| Framework | Angular 17, TypeScript 5.4 |
 | UI | Angular Material, SCSS |
 | State | NgRx (Store, Effects, Entity patterns) |
 | HTTP | Mock JSON + RxJS `delay()` |
@@ -145,7 +145,7 @@ This repo is upgraded **one major version at a time** to [GitHub main](https://g
 | [docs/migration/PROGRAM-incremental-migration-15-to-21.md](docs/migration/PROGRAM-incremental-migration-15-to-21.md) | Git workflow + BMAD agent pipeline |
 | [docs/migration/MASTER-angular-15-to-21-migration.md](docs/migration/MASTER-angular-15-to-21-migration.md) | Consolidated migration bible |
 
-**Current version:** Angular 16 on branch `migration/angular-16` (merge to `main` + tag `angular-16` when ready).
+**Current version:** Angular 17 on branch `migration/angular-17` (merge to `main` + tag `angular-17` when ready).
 
 ## License
 
