@@ -15,7 +15,7 @@
 | Target end state | Angular 21 on `main` |
 | Program guide | [PROGRAM-incremental-migration-15-to-21.md](./PROGRAM-incremental-migration-15-to-21.md) |
 | Last updated | 2026-05-22 |
-| Last merged version | 16 (on branch `migration/angular-16`, pending merge) |
+| Last merged version | 18 (on branch `migration/angular-18`, pending merge) |
 
 ---
 
@@ -51,7 +51,7 @@ Enterprise E-Commerce is a **frontend-only Angular enterprise app** used as a **
 | 15 | `angular-15-baseline` | — | `main` | ✅ | ✅ | ⚠️ ESLint peers | [v15-baseline](./versions/v15-baseline/) |
 | 16 | `angular-16` | _TBD_ | `migration/angular-16` | ✅ | ✅ | ✅ | [v16](./versions/v16/) |
 | 17 | `angular-17` | _TBD_ | `migration/angular-17` | ⏳ | ⏳ | ⏳ | [v17](./versions/v17/) |
-| 18 | `angular-18` | _TBD_ | `migration/angular-18` | ⏳ | ⏳ | ⏳ | [v18](./versions/v18/) |
+| 18 | `angular-18` | _TBD_ | `migration/angular-18` | ✅ | ✅ | ✅ | [v18](./versions/v18/) |
 | 19 | `angular-19` | _TBD_ | `migration/angular-19` | ⏳ | ⏳ | ⏳ | [v19](./versions/v19/) |
 | 20 | `angular-20` | _TBD_ | `migration/angular-20` | ⏳ | ⏳ | ⏳ | [v20](./versions/v20/) |
 | 21 | `angular-21` | _TBD_ | `migration/angular-21` | ⏳ | ⏳ | ⏳ | [v21](./versions/v21/) |
@@ -62,13 +62,13 @@ Enterprise E-Commerce is a **frontend-only Angular enterprise app** used as a **
 
 | Package | v15 | v16 | v17 | v18 | v19 | v20 | v21 |
 |---------|-----|-----|-----|-----|-----|-----|-----|
-| `@angular/core` | 15.2.x | _TBD_ | | | | | |
-| `@angular/material` | 15.2.x | _TBD_ | | | | | |
-| `@ngrx/store` | 15.4.x | _TBD_ | | | | | |
-| `zone.js` | 0.12.x | _TBD_ | | | | | |
-| `typescript` | 4.9.x | _TBD_ | | | | | |
-| `ngx-image-zoom` | 2.1.0 | _TBD_ | | | | | |
-| `ng2-charts` | 4.1.1 | _TBD_ | | | | | |
+| `@angular/core` | 15.2.x | 16.2.x | 17.3.x | 18.2.x | | | |
+| `@angular/material` | 15.2.x | 16.2.x | 17.3.x | 18.2.x | | | |
+| `@ngrx/store` | 15.4.x | 16.3.x | 17.2.x | 18.1.x | | | |
+| `zone.js` | 0.12.x | 0.13.x | 0.14.x | 0.14.x | | | |
+| `typescript` | 4.9.x | 4.9.x | 5.4.x | 5.4.x | | | |
+| `ngx-image-zoom` | 2.1.0 | 2.1.0 | 2.1.0 | 2.1.0 | | | |
+| `ng2-charts` | 4.1.1 | 4.1.1 | 4.1.1 | 4.1.1 | | | |
 
 _Paige: Append row after each merge from `05-docs-release-notes.md`._
 
@@ -122,7 +122,15 @@ _Status: Not started. Template in [versions/v17/README.md](./versions/v17/README
 
 ### 5.4 Angular 17 → 18
 
-_Status: Not started._
+| Agent | Artifact | Status |
+|-------|----------|--------|
+| Mary 📊 | [01-analyst-risk-report.md](./versions/v18/01-analyst-risk-report.md) | ✅ |
+| Winston 🏗️ | [02-architect-strategy.md](./versions/v18/02-architect-strategy.md) | ✅ |
+| Amelia 💻 | [03-dev-implementation-log.md](./versions/v18/03-dev-implementation-log.md) | ✅ |
+| Quinn 🧪 | [04-qa-validation-report.md](./versions/v18/04-qa-validation-report.md) | ✅ |
+| Paige 📚 | [05-docs-release-notes.md](./versions/v18/05-docs-release-notes.md) | ✅ |
+
+**Key changes:** Material M2 SCSS namespaces (`m2-define-palette`), HTTP `provideHttpClient`, @typescript-eslint 7.x for ESLint 18.
 
 ---
 
