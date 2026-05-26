@@ -8,9 +8,10 @@ import { loadProducts } from '../../../store/products/products.actions';
 import { selectProductList } from '../../../store/products/products.selectors';
 
 @Component({
-  selector: 'app-inventory',
-  templateUrl: './inventory.component.html',
-  styleUrls: ['./inventory.component.scss']
+    selector: 'app-inventory',
+    templateUrl: './inventory.component.html',
+    styleUrls: ['./inventory.component.scss'],
+    standalone: false
 })
 export class InventoryComponent implements OnInit, OnDestroy {
   displayedColumns = ['sku', 'name', 'stock', 'status'];

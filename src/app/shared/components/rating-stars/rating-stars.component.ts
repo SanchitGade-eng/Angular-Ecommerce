@@ -1,19 +1,20 @@
 import { Component, Input } from '@angular/core';
 
 @Component({
-  selector: 'app-rating-stars',
-  template: `
+    selector: 'app-rating-stars',
+    template: `
     <span class="stars">
       <mat-icon *ngFor="let s of stars" [class.filled]="s">star</mat-icon>
       <span class="count" *ngIf="count">({{ count }})</span>
     </span>
   `,
-  styles: [`
+    styles: [`
     .stars { display: inline-flex; align-items: center; }
     mat-icon { font-size: 18px; width: 18px; height: 18px; color: #ccc; }
     mat-icon.filled { color: #ffc107; }
     .count { margin-left: 4px; font-size: 12px; color: #666; }
-  `]
+  `],
+    standalone: false
 })
 export class RatingStarsComponent {
   @Input() rating = 0;

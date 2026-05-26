@@ -14,8 +14,8 @@
 | First baseline tag | `angular-15-baseline` |
 | Target end state | Angular 21 on `main` |
 | Program guide | [PROGRAM-incremental-migration-15-to-21.md](./PROGRAM-incremental-migration-15-to-21.md) |
-| Last updated | 2026-05-22 |
-| Last merged version | 18 (on branch `migration/angular-18`, pending merge) |
+| Last updated | 2026-05-25 |
+| Last merged version | 18 (on branch `migration/angular-18`, pending merge); v19 on `migration/angular-19` |
 
 ---
 
@@ -52,7 +52,7 @@ Enterprise E-Commerce is a **frontend-only Angular enterprise app** used as a **
 | 16 | `angular-16` | _TBD_ | `migration/angular-16` | ✅ | ✅ | ✅ | [v16](./versions/v16/) |
 | 17 | `angular-17` | _TBD_ | `migration/angular-17` | ✅ | ✅ | ✅ | [v17](./versions/v17/) |
 | 18 | `angular-18` | _TBD_ | `migration/angular-18` | ✅ | ✅ | ✅ | [v18](./versions/v18/) |
-| 19 | `angular-19` | _TBD_ | `migration/angular-19` | ⏳ | ⏳ | ⏳ | [v19](./versions/v19/) |
+| 19 | `angular-19` | _TBD_ | `migration/angular-19` | ✅ | ✅ | ✅ | [v19](./versions/v19/) |
 | 20 | `angular-20` | _TBD_ | `migration/angular-20` | ⏳ | ⏳ | ⏳ | [v20](./versions/v20/) |
 | 21 | `angular-21` | _TBD_ | `migration/angular-21` | ⏳ | ⏳ | ⏳ | [v21](./versions/v21/) |
 
@@ -62,13 +62,13 @@ Enterprise E-Commerce is a **frontend-only Angular enterprise app** used as a **
 
 | Package | v15 | v16 | v17 | v18 | v19 | v20 | v21 |
 |---------|-----|-----|-----|-----|-----|-----|-----|
-| `@angular/core` | 15.2.x | 16.2.x | 17.3.x | 18.2.x | | | |
-| `@angular/material` | 15.2.x | 16.2.x | 17.3.x | 18.2.x | | | |
-| `@ngrx/store` | 15.4.x | 16.3.x | 17.2.x | 18.1.x | | | |
-| `zone.js` | 0.12.x | 0.13.x | 0.14.x | 0.14.x | | | |
-| `typescript` | 4.9.x | 4.9.x | 5.4.x | 5.4.x | | | |
-| `ngx-image-zoom` | 2.1.0 | 2.1.0 | 2.1.0 | 2.1.0 | | | |
-| `ng2-charts` | 4.1.1 | 4.1.1 | 4.1.1 | 4.1.1 | | | |
+| `@angular/core` | 15.2.x | 16.2.x | 17.3.x | 18.2.x | 19.2.x | | |
+| `@angular/material` | 15.2.x | 16.2.x | 17.3.x | 18.2.x | 19.2.x | | |
+| `@ngrx/store` | 15.4.x | 16.3.x | 17.2.x | 18.1.x | 19.2.x | | |
+| `zone.js` | 0.12.x | 0.13.x | 0.14.x | 0.14.x | 0.15.x | | |
+| `typescript` | 4.9.x | 4.9.x | 5.4.x | 5.4.x | 5.8.x | | |
+| `ngx-image-zoom` | 2.1.0 | 2.1.0 | 2.1.0 | 2.1.0 | 2.1.0 | | |
+| `ng2-charts` | 4.1.1 | 4.1.1 | 4.1.1 | 4.1.1 | 4.1.1 | | |
 
 _Paige: Append row after each merge from `05-docs-release-notes.md`._
 
@@ -160,7 +160,30 @@ _Paige: Append row after each merge from `05-docs-release-notes.md`._
 
 ### 5.5 Angular 18 → 19
 
-_Status: Not started._
+| Agent | Artifact | Status |
+|-------|----------|--------|
+| Mary 📊 | [01-analyst-risk-report.md](./versions/v19/01-analyst-risk-report.md) | ✅ |
+| Winston 🏗️ | [02-architect-strategy.md](./versions/v19/02-architect-strategy.md) | ✅ |
+| Amelia 💻 | [03-dev-implementation-log.md](./versions/v19/03-dev-implementation-log.md) | ✅ |
+| Quinn 🧪 | [04-qa-validation-report.md](./versions/v19/04-qa-validation-report.md) | ✅ |
+| Paige 📚 | [05-docs-release-notes.md](./versions/v19/05-docs-release-notes.md) | ✅ |
+
+**Branch / tag:** `migration/angular-19` → `angular-19`
+
+**Key risks (analyst):** standalone-by-default (`standalone: false` on NgModule members), TypeScript 5.5+, `@angular-eslint/prefer-standalone`, fakeAsync timing.
+
+**Strategy (architect):** Co-update `@angular-eslint/schematics@19`; let v19 schematic add `standalone: false`; disable `prefer-standalone` in ESLint; defer application builder.
+
+**Breaking changes applied:**
+
+- Angular **19.2.x**, Material/CDK **19.2.x**, NgRx **19.2.x**
+- TypeScript **5.4 → 5.8.3**, zone.js **0.14 → 0.15.1**
+- `@angular-eslint` **19.8.1**, ngx-spinner/mask/infinite-scroll **19.x**
+- **36 files:** `standalone: false` on all NgModule declarations
+
+**Validation summary:** `build:prod` ✅ · `test:ci` 28/28 ✅ · `lint` 0 errors ✅
+
+**Release notes:** See [05-docs-release-notes.md](./versions/v19/05-docs-release-notes.md)
 
 ---
 

@@ -8,8 +8,8 @@ export interface ConfirmDialogData {
 }
 
 @Component({
-  selector: 'app-confirm-dialog',
-  template: `
+    selector: 'app-confirm-dialog',
+    template: `
     <h2 mat-dialog-title>{{ data.title }}</h2>
     <mat-dialog-content><p>{{ data.message }}</p></mat-dialog-content>
     <mat-dialog-actions align="end">
@@ -18,7 +18,8 @@ export interface ConfirmDialogData {
         {{ data.confirmText || 'Confirm' }}
       </button>
     </mat-dialog-actions>
-  `
+  `,
+    standalone: false
 })
 export class ConfirmDialogComponent {
   constructor(

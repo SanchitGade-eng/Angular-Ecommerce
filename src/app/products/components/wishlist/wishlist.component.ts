@@ -8,9 +8,10 @@ import { loadProducts, loadWishlist, toggleWishlist } from '../../../store/produ
 import { selectWishlistProducts } from '../../../store/products/products.selectors';
 
 @Component({
-  selector: 'app-wishlist',
-  templateUrl: './wishlist.component.html',
-  styleUrls: ['./wishlist.component.scss']
+    selector: 'app-wishlist',
+    templateUrl: './wishlist.component.html',
+    styleUrls: ['./wishlist.component.scss'],
+    standalone: false
 })
 export class WishlistComponent implements OnInit, OnDestroy {
   products: Product[] = [];

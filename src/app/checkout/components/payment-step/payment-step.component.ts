@@ -3,9 +3,10 @@ import { MatDialog } from '@angular/material/dialog';
 import { PaymentModalComponent, PaymentModalData } from '../../../features/payment/components/payment-modal/payment-modal.component';
 
 @Component({
-  selector: 'app-payment-step',
-  templateUrl: './payment-step.component.html',
-  styleUrls: ['./payment-step.component.scss']
+    selector: 'app-payment-step',
+    templateUrl: './payment-step.component.html',
+    styleUrls: ['./payment-step.component.scss'],
+    standalone: false
 })
 export class PaymentStepComponent {
   @Input() amount = 0;

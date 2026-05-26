@@ -6,9 +6,10 @@ import { Subscription } from 'rxjs';
 import { debounceTime } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-product-filters',
-  templateUrl: './product-filters.component.html',
-  styleUrls: ['./product-filters.component.scss']
+    selector: 'app-product-filters',
+    templateUrl: './product-filters.component.html',
+    styleUrls: ['./product-filters.component.scss'],
+    standalone: false
 })
 export class ProductFiltersComponent implements OnInit {
   @Input() filter: ProductFilter = {};

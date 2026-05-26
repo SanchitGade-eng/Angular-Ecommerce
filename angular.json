@@ -77,10 +77,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "enterprise-ecommerce:build:production"
+              "buildTarget": "enterprise-ecommerce:build:production"
             },
             "development": {
-              "browserTarget": "enterprise-ecommerce:build:development"
+              "buildTarget": "enterprise-ecommerce:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -88,7 +88,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "enterprise-ecommerce:build"
+            "buildTarget": "enterprise-ecommerce:build"
           }
         },
         "test": {

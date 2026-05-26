@@ -8,9 +8,10 @@ import { toggleWishlist } from '../../../store/products/products.actions';
 import { selectSelectedProduct, selectWishlistIds } from '../../../store/products/products.selectors';
 
 @Component({
-  selector: 'app-product-detail',
-  templateUrl: './product-detail.component.html',
-  styleUrls: ['./product-detail.component.scss']
+    selector: 'app-product-detail',
+    templateUrl: './product-detail.component.html',
+    styleUrls: ['./product-detail.component.scss'],
+    standalone: false
 })
 export class ProductDetailComponent implements OnInit, OnDestroy {
   product: Product | null = null;
