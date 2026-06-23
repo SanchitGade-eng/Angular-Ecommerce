@@ -1,14 +1,18 @@
 <div class="inventory-page">
   <h1>Inventory</h1>
-  <mat-card class="alerts" *ngIf="alerts.length">
-    <mat-card-title>Low stock alerts</mat-card-title>
-    <mat-card-content>
-      <div class="alert-item" *ngFor="let a of alerts">
-        <mat-icon color="warn">warning</mat-icon>
-        <span>{{ a.name }} ({{ a.sku }}) — {{ a.stock }} / {{ a.threshold }}</span>
-      </div>
-    </mat-card-content>
-  </mat-card>
+  @if (alerts.length) {
+    <mat-card class="alerts">
+      <mat-card-title>Low stock alerts</mat-card-title>
+      <mat-card-content>
+        @for (a of alerts; track a) {
+          <div class="alert-item">
+            <mat-icon color="warn">warning</mat-icon>
+            <span>{{ a.name }} ({{ a.sku }}) — {{ a.stock }} / {{ a.threshold }}</span>
+          </div>
+        }
+      </mat-card-content>
+    </mat-card>
+  }
   <table mat-table [dataSource]="dataSource" class="mat-elevation-z1">
     <ng-container matColumnDef="sku">
       <th mat-header-cell *matHeaderCellDef>SKU</th>

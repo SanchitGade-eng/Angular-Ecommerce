@@ -1,20 +1,22 @@
 <div class="wishlist-page">
   <h1>My Wishlist</h1>
-  <div class="product-grid" *ngIf="products.length; else empty">
-    <app-product-card
-      *ngFor="let p of products"
-      [product]="p"
-      [inWishlist]="true"
-      (addToCart)="addToCart($event)"
-      (toggleWishlist)="remove($event)"
-      (viewDetail)="viewDetail($event)">
-    </app-product-card>
-  </div>
-  <ng-template #empty>
+  @if (products.length) {
+    <div class="product-grid">
+      @for (p of products; track p) {
+        <app-product-card
+          [product]="p"
+          [inWishlist]="true"
+          (addToCart)="addToCart($event)"
+          (toggleWishlist)="remove($event)"
+          (viewDetail)="viewDetail($event)">
+        </app-product-card>
+      }
+    </div>
+  } @else {
     <mat-card class="empty-card">
       <mat-icon>favorite_border</mat-icon>
       <p>Your wishlist is empty.</p>
       <a mat-raised-button color="primary" routerLink="/products">Browse products</a>
     </mat-card>
-  </ng-template>
+  }
 </div>

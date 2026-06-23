@@ -15,18 +15,20 @@
       shopping_cart
     </mat-icon>
   </button>
-  <ng-container *ngIf="isAuthenticated$ | async; else guest">
+  @if (isAuthenticated$ | async) {
     <button mat-button [matMenuTriggerFor]="userMenu">
       <mat-icon>account_circle</mat-icon>
       {{ (user$ | async)?.firstName }}
     </button>
     <mat-menu #userMenu="matMenu">
-      <button
-        mat-menu-item
-        routerLink="/admin"
-        *ngIf="(user$ | async)?.role === 'admin' || (user$ | async)?.role === 'manager'">
-        <mat-icon>admin_panel_settings</mat-icon> Admin
-      </button>
+      @if ((user$ | async)?.role === 'admin' || (user$ | async)?.role === 'manager') {
+        <button
+          mat-menu-item
+          routerLink="/admin"
+          >
+          <mat-icon>admin_panel_settings</mat-icon> Admin
+        </button>
+      }
       <button mat-menu-item routerLink="/products/wishlist">
         <mat-icon>favorite</mat-icon> Wishlist
       </button>
@@ -35,9 +37,8 @@
         <mat-icon>logout</mat-icon> Logout
       </button>
     </mat-menu>
-  </ng-container>
-  <ng-template #guest>
+  } @else {
     <a mat-button routerLink="/auth/login">Login</a>
     <a mat-raised-button color="accent" routerLink="/auth/register">Register</a>
-  </ng-template>
+  }
 </mat-toolbar>

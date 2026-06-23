@@ -1,14 +1,15 @@
 <div class="admin-layout">
   <nav class="admin-nav">
     <h2>Admin</h2>
-    <a
-      mat-button
-      *ngFor="let link of links"
-      [routerLink]="link.path"
-      routerLinkActive="active">
-      <mat-icon>{{ link.icon }}</mat-icon>
-      {{ link.label }}
-    </a>
+    @for (link of links; track link) {
+      <a
+        mat-button
+        [routerLink]="link.path"
+        routerLinkActive="active">
+        <mat-icon>{{ link.icon }}</mat-icon>
+        {{ link.label }}
+      </a>
+    }
   </nav>
   <div class="admin-content">
     <router-outlet></router-outlet>

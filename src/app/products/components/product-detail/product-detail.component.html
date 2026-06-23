@@ -1,46 +1,55 @@
-<div class="detail-page" *ngIf="product as p">
-  <div class="gallery">
-    <lib-ngx-image-zoom
-      [thumbImage]="thumbImage"
-      [fullImage]="thumbImage"
-      [zoomMode]="'hover'"
-      [magnification]="1.5">
-    </lib-ngx-image-zoom>
-    <div class="thumbs">
-      <button
-        mat-mini-fab
-        *ngFor="let img of p.images; let i = index"
-        [class.active]="i === selectedImage"
-        (click)="selectedImage = i">
-        <img [src]="img" [alt]="p.name + ' ' + (i + 1)" />
-      </button>
+@if (product; as p) {
+  <div class="detail-page">
+    <div class="gallery">
+      <lib-ngx-image-zoom
+        [thumbImage]="thumbImage"
+        [fullImage]="thumbImage"
+        [zoomMode]="'hover'"
+        [magnification]="1.5">
+      </lib-ngx-image-zoom>
+      <div class="thumbs">
+        @for (img of p.images; track img; let i = $index) {
+          <button
+            mat-mini-fab
+            [class.active]="i === selectedImage"
+            (click)="selectedImage = i">
+            <img [src]="img" [alt]="p.name + ' ' + (i + 1)" />
+          </button>
+        }
+      </div>
+    </div>
+    <div class="info">
+      <h1>{{ p.name }}</h1>
+      <p class="meta">{{ p.brand }} · {{ p.category }} · SKU {{ p.sku }}</p>
+      <app-rating-stars [rating]="p.rating" [count]="p.reviewCount"></app-rating-stars>
+      <div class="price-row">
+        <span class="price">{{ displayPrice | ecCurrency }}</span>
+        @if (p.salePrice) {
+          <span class="original">{{ p.price | ecCurrency }}</span>
+        }
+      </div>
+      <p class="desc">{{ p.description }}</p>
+      <p class="stock" [class.low]="p.stock < 10">In stock: {{ p.stock }}</p>
+      <mat-form-field appearance="outline">
+        <mat-label>Quantity</mat-label>
+        <input matInput type="number" [(ngModel)]="quantity" min="1" [max]="p.stock" />
+      </mat-form-field>
+      <div class="actions">
+        <button mat-raised-button color="primary" (click)="addToCart()">
+          <mat-icon>add_shopping_cart</mat-icon> Add to cart
+        </button>
+        <button mat-stroked-button (click)="toggleWish()">
+          <mat-icon>{{ inWishlist ? 'favorite' : 'favorite_border' }}</mat-icon>
+          {{ inWishlist ? 'In wishlist' : 'Add to wishlist' }}
+        </button>
+      </div>
+      @if (p.tags?.length) {
+        <mat-chip-list>
+          @for (tag of p.tags; track tag) {
+            <mat-chip>{{ tag }}</mat-chip>
+          }
+        </mat-chip-list>
+      }
     </div>
   </div>
-  <div class="info">
-    <h1>{{ p.name }}</h1>
-    <p class="meta">{{ p.brand }} · {{ p.category }} · SKU {{ p.sku }}</p>
-    <app-rating-stars [rating]="p.rating" [count]="p.reviewCount"></app-rating-stars>
-    <div class="price-row">
-      <span class="price">{{ displayPrice | ecCurrency }}</span>
-      <span class="original" *ngIf="p.salePrice">{{ p.price | ecCurrency }}</span>
-    </div>
-    <p class="desc">{{ p.description }}</p>
-    <p class="stock" [class.low]="p.stock < 10">In stock: {{ p.stock }}</p>
-    <mat-form-field appearance="outline">
-      <mat-label>Quantity</mat-label>
-      <input matInput type="number" [(ngModel)]="quantity" min="1" [max]="p.stock" />
-    </mat-form-field>
-    <div class="actions">
-      <button mat-raised-button color="primary" (click)="addToCart()">
-        <mat-icon>add_shopping_cart</mat-icon> Add to cart
-      </button>
-      <button mat-stroked-button (click)="toggleWish()">
-        <mat-icon>{{ inWishlist ? 'favorite' : 'favorite_border' }}</mat-icon>
-        {{ inWishlist ? 'In wishlist' : 'Add to wishlist' }}
-      </button>
-    </div>
-    <mat-chip-list *ngIf="p.tags?.length">
-      <mat-chip *ngFor="let tag of p.tags">{{ tag }}</mat-chip>
-    </mat-chip-list>
-  </div>
-</div>
+}

@@ -12,25 +12,35 @@
       infiniteScroll
       [infiniteScrollDisabled]="!useInfiniteScroll"
       (scrolled)="onScroll()">
-      <div class="skeleton-grid" *ngIf="loading && !products.length">
-        <ngx-skeleton-loader *ngFor="let i of [1,2,3,4,5,6,7,8]" [theme]="{ height: '280px', 'border-radius': '8px' }"></ngx-skeleton-loader>
-      </div>
-      <div class="product-grid" *ngIf="products.length">
-        <app-product-card
-          *ngFor="let p of products | paginate: { itemsPerPage: pageSize, currentPage: currentPage, totalItems: total }; trackBy: trackById"
-          [product]="p"
-          [inWishlist]="wishlistIds.includes(p.id)"
-          (addToCart)="addToCart($event)"
-          (toggleWishlist)="onToggleWishlist($event)"
-          (viewDetail)="viewDetail($event)">
-        </app-product-card>
-      </div>
-      <p *ngIf="!loading && !products.length" class="empty">No products match your filters.</p>
-      <pagination-controls
-        *ngIf="!useInfiniteScroll && total > pageSize"
-        (pageChange)="onPageChange($event)"
-        class="pagination">
-      </pagination-controls>
+      @if (loading && !products.length) {
+        <div class="skeleton-grid">
+          @for (i of [1,2,3,4,5,6,7,8]; track i) {
+            <ngx-skeleton-loader [theme]="{ height: '280px', 'border-radius': '8px' }"></ngx-skeleton-loader>
+          }
+        </div>
+      }
+      @if (products.length) {
+        <div class="product-grid">
+          @for (p of products | paginate: { itemsPerPage: pageSize, currentPage: currentPage, totalItems: total }; track trackById($index, p)) {
+            <app-product-card
+              [product]="p"
+              [inWishlist]="wishlistIds.includes(p.id)"
+              (addToCart)="addToCart($event)"
+              (toggleWishlist)="onToggleWishlist($event)"
+              (viewDetail)="viewDetail($event)">
+            </app-product-card>
+          }
+        </div>
+      }
+      @if (!loading && !products.length) {
+        <p class="empty">No products match your filters.</p>
+      }
+      @if (!useInfiniteScroll && total > pageSize) {
+        <pagination-controls
+          (pageChange)="onPageChange($event)"
+          class="pagination">
+        </pagination-controls>
+      }
     </section>
   </div>
 </div>

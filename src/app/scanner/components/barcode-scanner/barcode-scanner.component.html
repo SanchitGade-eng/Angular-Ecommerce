@@ -1,22 +1,30 @@
 <div class="scanner-page">
   <h1>Barcode Scanner</h1>
   <p class="hint">Scan a product barcode to add it to your cart.</p>
-  <mat-form-field appearance="outline" *ngIf="devices.length > 1">
-    <mat-label>Camera</mat-label>
-    <mat-select [(ngModel)]="selectedDeviceId">
-      <mat-option *ngFor="let d of devices" [value]="d.deviceId">{{ d.label || 'Camera' }}</mat-option>
-    </mat-select>
-  </mat-form-field>
+  @if (devices.length > 1) {
+    <mat-form-field appearance="outline">
+      <mat-label>Camera</mat-label>
+      <mat-select [(ngModel)]="selectedDeviceId">
+        @for (d of devices; track d) {
+          <mat-option [value]="d.deviceId">{{ d.label || 'Camera' }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  }
   <div class="scanner-viewport">
     <video id="scanner-video" playsinline></video>
-    <div class="overlay" *ngIf="scanning">
-      <div class="scan-frame"></div>
-      <p>{{ statusMessage }}</p>
-    </div>
-    <div class="overlay idle" *ngIf="!scanning">
-      <mat-icon>qr_code_scanner</mat-icon>
-      <p>{{ statusMessage }}</p>
-    </div>
+    @if (scanning) {
+      <div class="overlay">
+        <div class="scan-frame"></div>
+        <p>{{ statusMessage }}</p>
+      </div>
+    }
+    @if (!scanning) {
+      <div class="overlay idle">
+        <mat-icon>qr_code_scanner</mat-icon>
+        <p>{{ statusMessage }}</p>
+      </div>
+    }
   </div>
   <div class="actions">
     <button mat-raised-button color="primary" (click)="startScan()" [disabled]="scanning">
@@ -24,8 +32,10 @@
     </button>
     <button mat-stroked-button (click)="stopScan()" [disabled]="!scanning">Stop</button>
   </div>
-  <mat-card *ngIf="lastCode" class="last-scan">
-    <mat-card-title>Last scan</mat-card-title>
-    <mat-card-content>{{ lastCode }}</mat-card-content>
-  </mat-card>
+  @if (lastCode) {
+    <mat-card class="last-scan">
+      <mat-card-title>Last scan</mat-card-title>
+      <mat-card-content>{{ lastCode }}</mat-card-content>
+    </mat-card>
+  }
 </div>

@@ -3,7 +3,7 @@
 **Project:** Enterprise E-Commerce  
 **Repository:** [SanchitGade-eng/Angular-Ecommerce](https://github.com/SanchitGade-eng/Angular-Ecommerce)  
 **Document owner:** Paige (Technical Writer) — maintained after each version merge  
-**Status:** 🟡 In progress (baseline v15 established)
+**Status:** 🟢 Program execution complete through v21 (pending final merge/tag sequence)
 
 ---
 
@@ -14,8 +14,8 @@
 | First baseline tag | `angular-15-baseline` |
 | Target end state | Angular 21 on `main` |
 | Program guide | [PROGRAM-incremental-migration-15-to-21.md](./PROGRAM-incremental-migration-15-to-21.md) |
-| Last updated | 2026-05-26 |
-| Last merged version | v19 on `migration/angular-19` (pending merge); v20 on `migration/angular-20` |
+| Last updated | 2026-06-23 |
+| Last merged version | v20 on `migration/angular-20` (pending merge); v21 ready on `migration/angular-21` |
 
 ---
 
@@ -27,7 +27,7 @@ Enterprise E-Commerce is a **frontend-only Angular enterprise app** used as a **
 
 **Approach:** Incremental merges + BMAD agent pipeline (Analyst → Architect → Dev → QA → Docs) per version.
 
-**Outcome (target):** Production build, tests, and lint green on Angular 21 with full audit trail under `docs/migration/versions/`.
+**Outcome:** Production build, tests, and lint green on Angular 21 branch with full audit trail under `docs/migration/versions/`.
 
 ---
 
@@ -54,7 +54,7 @@ Enterprise E-Commerce is a **frontend-only Angular enterprise app** used as a **
 | 18 | `angular-18` | _TBD_ | `migration/angular-18` | ✅ | ✅ | ✅ | [v18](./versions/v18/) |
 | 19 | `angular-19` | _TBD_ | `migration/angular-19` | ✅ | ✅ | ✅ | [v19](./versions/v19/) |
 | 20 | `angular-20` | _TBD_ | `migration/angular-20` | ✅ | ✅ | ✅ | [v20](./versions/v20/) |
-| 21 | `angular-21` | _TBD_ | `migration/angular-21` | ⏳ | ⏳ | ⏳ | [v21](./versions/v21/) |
+| 21 | `angular-21` | _TBD_ | `migration/angular-21` | ✅ | ✅ | ✅ | [v21](./versions/v21/) |
 
 ---
 
@@ -62,13 +62,13 @@ Enterprise E-Commerce is a **frontend-only Angular enterprise app** used as a **
 
 | Package | v15 | v16 | v17 | v18 | v19 | v20 | v21 |
 |---------|-----|-----|-----|-----|-----|-----|-----|
-| `@angular/core` | 15.2.x | 16.2.x | 17.3.x | 18.2.x | 19.2.x | 20.3.x | |
-| `@angular/material` | 15.2.x | 16.2.x | 17.3.x | 18.2.x | 19.2.x | 20.2.x | |
-| `@ngrx/store` | 15.4.x | 16.3.x | 17.2.x | 18.1.x | 19.2.x | 20.1.x | |
-| `zone.js` | 0.12.x | 0.13.x | 0.14.x | 0.14.x | 0.15.x | 0.15.x | |
-| `typescript` | 4.9.x | 4.9.x | 5.4.x | 5.4.x | 5.8.x | 5.8.x | |
-| `ngx-image-zoom` | 2.1.0 | 2.1.0 | 2.1.0 | 2.1.0 | 2.1.0 | 2.1.0 | |
-| `ng2-charts` | 4.1.1 | 4.1.1 | 4.1.1 | 4.1.1 | 4.1.1 | 4.1.1 | |
+| `@angular/core` | 15.2.x | 16.2.x | 17.3.x | 18.2.x | 19.2.x | 20.3.x | 21.2.x |
+| `@angular/material` | 15.2.x | 16.2.x | 17.3.x | 18.2.x | 19.2.x | 20.2.x | 21.2.x |
+| `@ngrx/store` | 15.4.x | 16.3.x | 17.2.x | 18.1.x | 19.2.x | 20.1.x | 21.1.x |
+| `zone.js` | 0.12.x | 0.13.x | 0.14.x | 0.14.x | 0.15.x | 0.15.x | 0.15.x |
+| `typescript` | 4.9.x | 4.9.x | 5.4.x | 5.4.x | 5.8.x | 5.8.x | 5.9.x |
+| `ngx-image-zoom` | 2.1.0 | 2.1.0 | 2.1.0 | 2.1.0 | 2.1.0 | 2.1.0 | 2.1.0 |
+| `ng2-charts` | 4.1.1 | 4.1.1 | 4.1.1 | 4.1.1 | 4.1.1 | 4.1.1 | 4.1.1 |
 
 _Paige: Append row after each merge from `05-docs-release-notes.md`._
 
@@ -219,7 +219,30 @@ _Paige: Append row after each merge from `05-docs-release-notes.md`._
 
 ### 5.7 Angular 20 → 21
 
-_Status: Not started._
+| Agent | Artifact | Status |
+|-------|----------|--------|
+| Mary 📊 | [01-analyst-risk-report.md](./versions/v21/01-analyst-risk-report.md) | ✅ |
+| Winston 🏗️ | [02-architect-strategy.md](./versions/v21/02-architect-strategy.md) | ✅ |
+| Amelia 💻 | [03-dev-implementation-log.md](./versions/v21/03-dev-implementation-log.md) | ✅ |
+| Quinn 🧪 | [04-qa-validation-report.md](./versions/v21/04-qa-validation-report.md) | ✅ |
+| Paige 📚 | [05-docs-release-notes.md](./versions/v21/05-docs-release-notes.md) | ✅ |
+
+**Branch / tag:** `migration/angular-21` → `angular-21`
+
+**Key risks (analyst):** TypeScript 5.9+, @angular-eslint peer alignment, NgRx/ngx 21 alignment, optional zoneless/builder churn.
+
+**Strategy (architect):** Co-update core/cli/eslint/material; manual NgRx/ngx 21; defer zoneless, builder, and test-runner changes.
+
+**Breaking changes applied:**
+
+- Angular **21.2.x**, Material/CDK **21.2.x**, NgRx **21.1.x**
+- TypeScript **5.8 → 5.9.3**
+- `@angular-eslint` **21.4.0**, ngx-mask/infinite-scroll **21.x**, ngx-spinner **21.1.0**
+- Control-flow migration applied across templates (`*ngIf/*ngFor` to `@if/@for`)
+
+**Validation summary:** `build:prod` ✅ · `test:ci` 28/28 ✅ · `lint` 0 errors ✅
+
+**Release notes:** See [05-docs-release-notes.md](./versions/v21/05-docs-release-notes.md)
 
 ---
 
@@ -267,7 +290,10 @@ _Status: Not started._
 
 ### After v21 (final retrospective)
 
-- _TBD_
+- Sequential major-by-major upgrades minimize failure scope and keep rollbacks trivial.
+- Co-updating `@angular-eslint/schematics` with Angular core/cli prevented repeated peer deadlocks.
+- Deferring architectural shifts (zoneless, builder, Vitest) kept migration gates green and auditable.
+- Automated schematics are high leverage, but outputs still require lint/test validation and docs sync.
 
 ---
 

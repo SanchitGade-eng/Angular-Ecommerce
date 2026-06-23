@@ -4,25 +4,37 @@
 <mat-dialog-content>
   <p class="subtitle">{{ message }}</p>
   <p class="amount">Pay {{ data.amount | ecCurrency }}</p>
-  <div class="loader" *ngIf="loading">
-    <mat-spinner diameter="48"></mat-spinner>
-    <span>Processing payment...</span>
-  </div>
-  <div class="result success" *ngIf="status === 'success'">
-    <mat-icon>check_circle</mat-icon>
-    <p>Payment successful!</p>
-    <small>{{ transactionId }}</small>
-  </div>
-  <div class="result failure" *ngIf="status === 'failure'">
-    <mat-icon>error</mat-icon>
-    <p>{{ message }}</p>
-    <button mat-stroked-button (click)="pay()">Retry</button>
-  </div>
+  @if (loading) {
+    <div class="loader">
+      <mat-spinner diameter="48"></mat-spinner>
+      <span>Processing payment...</span>
+    </div>
+  }
+  @if (status === 'success') {
+    <div class="result success">
+      <mat-icon>check_circle</mat-icon>
+      <p>Payment successful!</p>
+      <small>{{ transactionId }}</small>
+    </div>
+  }
+  @if (status === 'failure') {
+    <div class="result failure">
+      <mat-icon>error</mat-icon>
+      <p>{{ message }}</p>
+      <button mat-stroked-button (click)="pay()">Retry</button>
+    </div>
+  }
 </mat-dialog-content>
 <mat-dialog-actions align="end">
-  <button mat-button (click)="close()" *ngIf="status !== 'success'">Cancel</button>
-  <button mat-raised-button color="primary" (click)="pay()" *ngIf="status === 'idle' || status === 'failure'">
-    Pay now
-  </button>
-  <button mat-raised-button color="primary" (click)="confirm()" *ngIf="status === 'success'">Done</button>
+  @if (status !== 'success') {
+    <button mat-button (click)="close()">Cancel</button>
+  }
+  @if (status === 'idle' || status === 'failure') {
+    <button mat-raised-button color="primary" (click)="pay()">
+      Pay now
+    </button>
+  }
+  @if (status === 'success') {
+    <button mat-raised-button color="primary" (click)="confirm()">Done</button>
+  }
 </mat-dialog-actions>

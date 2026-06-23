@@ -1,4 +1,4 @@
-# Multi-stage build for Enterprise E-Commerce (Angular 20 requires Node 20.19+)
+# Multi-stage build for Enterprise E-Commerce (Angular 21 requires Node 20.19+)
 FROM node:20-alpine AS build
 WORKDIR /app
 COPY package*.json ./
