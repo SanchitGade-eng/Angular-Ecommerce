@@ -7,7 +7,9 @@
   <mat-card-content>
     <div class="price-row">
       <span class="price">{{ displayPrice | ecCurrency }}</span>
-      <span class="original" *ngIf="product.salePrice">{{ product.price | ecCurrency }}</span>
+      @if (product.salePrice) {
+        <span class="original">{{ product.price | ecCurrency }}</span>
+      }
     </div>
     <app-rating-stars [rating]="product.rating" [count]="product.reviewCount"></app-rating-stars>
   </mat-card-content>

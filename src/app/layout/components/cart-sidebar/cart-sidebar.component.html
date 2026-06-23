@@ -3,35 +3,42 @@
     <h3>Your Cart</h3>
     <button mat-icon-button (click)="sidebarClose.emit()"><mat-icon>close</mat-icon></button>
   </div>
-  <div class="cart-items" *ngIf="(items$ | async)?.length; else empty">
-    <div class="cart-item" *ngFor="let item of items$ | async">
-      <img [src]="item.product.images[0]" [alt]="item.product.name" />
-      <div class="item-info">
-        <strong>{{ item.product.name | truncate:28 }}</strong>
-        <span>{{ item.unitPrice | ecCurrency }} × {{ item.quantity }}</span>
-        <div class="qty-actions">
-          <button mat-icon-button (click)="updateQty(item.productId, item.quantity - 1)" [disabled]="item.quantity <= 1">
-            <mat-icon>remove</mat-icon>
-          </button>
-          <span>{{ item.quantity }}</span>
-          <button mat-icon-button (click)="updateQty(item.productId, item.quantity + 1)">
-            <mat-icon>add</mat-icon>
-          </button>
-          <button mat-icon-button color="warn" (click)="remove(item.productId)">
-            <mat-icon>delete</mat-icon>
-          </button>
+  @if ((items$ | async)?.length) {
+    <div class="cart-items">
+      @for (item of items$ | async; track item) {
+        <div class="cart-item">
+          <img [src]="item.product.images[0]" [alt]="item.product.name" />
+          <div class="item-info">
+            <strong>{{ item.product.name | truncate:28 }}</strong>
+            <span>{{ item.unitPrice | ecCurrency }} × {{ item.quantity }}</span>
+            <div class="qty-actions">
+              <button mat-icon-button (click)="updateQty(item.productId, item.quantity - 1)" [disabled]="item.quantity <= 1">
+                <mat-icon>remove</mat-icon>
+              </button>
+              <span>{{ item.quantity }}</span>
+              <button mat-icon-button (click)="updateQty(item.productId, item.quantity + 1)">
+                <mat-icon>add</mat-icon>
+              </button>
+              <button mat-icon-button color="warn" (click)="remove(item.productId)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </div>
         </div>
-      </div>
+      }
     </div>
-  </div>
-  <ng-template #empty>
+  } @else {
     <p class="empty-msg">Cart is empty</p>
-  </ng-template>
-  <div class="cart-summary" *ngIf="(items$ | async)?.length">
-    <div class="row"><span>Subtotal</span><span>{{ subtotal$ | async | ecCurrency }}</span></div>
-    <div class="row" *ngIf="(discount$ | async)"><span>Discount</span><span>{{ discount$ | async }}%</span></div>
-    <div class="row total"><span>Total</span><strong>{{ total$ | async | ecCurrency }}</strong></div>
-    <button mat-stroked-button class="full" (click)="goToCart()">View Cart</button>
-    <button mat-raised-button color="primary" class="full" (click)="goToCheckout()">Checkout</button>
-  </div>
+  }
+  @if ((items$ | async)?.length) {
+    <div class="cart-summary">
+      <div class="row"><span>Subtotal</span><span>{{ subtotal$ | async | ecCurrency }}</span></div>
+      @if ((discount$ | async)) {
+        <div class="row"><span>Discount</span><span>{{ discount$ | async }}%</span></div>
+      }
+      <div class="row total"><span>Total</span><strong>{{ total$ | async | ecCurrency }}</strong></div>
+      <button mat-stroked-button class="full" (click)="goToCart()">View Cart</button>
+      <button mat-raised-button color="primary" class="full" (click)="goToCheckout()">Checkout</button>
+    </div>
+  }
 </div>

@@ -1,4 +1,4 @@
-# Enterprise E-Commerce (Angular 20)
+# Enterprise E-Commerce (Angular 21)
 
 Production-style **frontend-only** Angular 15 enterprise application built for **Angular 15 → Angular 21 migration** learning. Includes intentional technical debt, legacy patterns, Jasmine/Karma tests, and many third-party libraries.
 
@@ -6,7 +6,7 @@ Production-style **frontend-only** Angular 15 enterprise application built for *
 
 | Layer | Technology |
 |-------|------------|
-| Framework | Angular 20, TypeScript 5.8 |
+| Framework | Angular 21, TypeScript 5.9 |
 | UI | Angular Material, SCSS |
 | State | NgRx (Store, Effects, Entity patterns) |
 | HTTP | Mock JSON + RxJS `delay()` |
@@ -98,8 +98,8 @@ Open http://localhost:4200
 ## Docker
 
 ```bash
-docker build -t enterprise-ecommerce:15 .
-docker run -p 4200:80 enterprise-ecommerce:15
+docker build -t enterprise-ecommerce:21 .
+docker run -p 4200:80 enterprise-ecommerce:21
 # or
 docker-compose up -d
 ```
@@ -145,7 +145,7 @@ This repo is upgraded **one major version at a time** to [GitHub main](https://g
 | [docs/migration/PROGRAM-incremental-migration-15-to-21.md](docs/migration/PROGRAM-incremental-migration-15-to-21.md) | Git workflow + BMAD agent pipeline |
 | [docs/migration/MASTER-angular-15-to-21-migration.md](docs/migration/MASTER-angular-15-to-21-migration.md) | Consolidated migration bible |
 
-**Current version:** Angular 20 on branch `migration/angular-20` (merge to `main` + tag `angular-20` when ready).
+**Current version:** Angular 21 on branch `migration/angular-21` (merge to `main` + tag `angular-21` when ready).
 
 ## License
 

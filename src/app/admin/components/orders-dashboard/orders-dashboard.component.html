@@ -26,5 +26,7 @@
     <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
     <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
   </table>
-  <p *ngIf="!dataSource.data.length" class="empty">No orders yet.</p>
+  @if (!dataSource.data.length) {
+    <p class="empty">No orders yet.</p>
+  }
 </div>

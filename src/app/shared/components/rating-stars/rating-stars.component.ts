@@ -4,10 +4,14 @@ import { Component, Input } from '@angular/core';
     selector: 'app-rating-stars',
     template: `
     <span class="stars">
-      <mat-icon *ngFor="let s of stars" [class.filled]="s">star</mat-icon>
-      <span class="count" *ngIf="count">({{ count }})</span>
+      @for (s of stars; track s) {
+        <mat-icon [class.filled]="s">star</mat-icon>
+      }
+      @if (count) {
+        <span class="count">({{ count }})</span>
+      }
     </span>
-  `,
+    `,
     styles: [`
     .stars { display: inline-flex; align-items: center; }
     mat-icon { font-size: 18px; width: 18px; height: 18px; color: #ccc; }
