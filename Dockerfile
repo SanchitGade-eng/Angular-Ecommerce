@@ -1,5 +1,5 @@
-# Multi-stage build for Enterprise E-Commerce Angular 15
-FROM node:18-alpine AS build
+# Multi-stage build for Enterprise E-Commerce (Angular 20 requires Node 20.19+)
+FROM node:20-alpine AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci --legacy-peer-deps

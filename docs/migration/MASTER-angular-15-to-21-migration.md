@@ -14,8 +14,8 @@
 | First baseline tag | `angular-15-baseline` |
 | Target end state | Angular 21 on `main` |
 | Program guide | [PROGRAM-incremental-migration-15-to-21.md](./PROGRAM-incremental-migration-15-to-21.md) |
-| Last updated | 2026-05-25 |
-| Last merged version | 18 (on branch `migration/angular-18`, pending merge); v19 on `migration/angular-19` |
+| Last updated | 2026-05-26 |
+| Last merged version | v19 on `migration/angular-19` (pending merge); v20 on `migration/angular-20` |
 
 ---
 
@@ -53,7 +53,7 @@ Enterprise E-Commerce is a **frontend-only Angular enterprise app** used as a **
 | 17 | `angular-17` | _TBD_ | `migration/angular-17` | ✅ | ✅ | ✅ | [v17](./versions/v17/) |
 | 18 | `angular-18` | _TBD_ | `migration/angular-18` | ✅ | ✅ | ✅ | [v18](./versions/v18/) |
 | 19 | `angular-19` | _TBD_ | `migration/angular-19` | ✅ | ✅ | ✅ | [v19](./versions/v19/) |
-| 20 | `angular-20` | _TBD_ | `migration/angular-20` | ⏳ | ⏳ | ⏳ | [v20](./versions/v20/) |
+| 20 | `angular-20` | _TBD_ | `migration/angular-20` | ✅ | ✅ | ✅ | [v20](./versions/v20/) |
 | 21 | `angular-21` | _TBD_ | `migration/angular-21` | ⏳ | ⏳ | ⏳ | [v21](./versions/v21/) |
 
 ---
@@ -62,13 +62,13 @@ Enterprise E-Commerce is a **frontend-only Angular enterprise app** used as a **
 
 | Package | v15 | v16 | v17 | v18 | v19 | v20 | v21 |
 |---------|-----|-----|-----|-----|-----|-----|-----|
-| `@angular/core` | 15.2.x | 16.2.x | 17.3.x | 18.2.x | 19.2.x | | |
-| `@angular/material` | 15.2.x | 16.2.x | 17.3.x | 18.2.x | 19.2.x | | |
-| `@ngrx/store` | 15.4.x | 16.3.x | 17.2.x | 18.1.x | 19.2.x | | |
-| `zone.js` | 0.12.x | 0.13.x | 0.14.x | 0.14.x | 0.15.x | | |
-| `typescript` | 4.9.x | 4.9.x | 5.4.x | 5.4.x | 5.8.x | | |
-| `ngx-image-zoom` | 2.1.0 | 2.1.0 | 2.1.0 | 2.1.0 | 2.1.0 | | |
-| `ng2-charts` | 4.1.1 | 4.1.1 | 4.1.1 | 4.1.1 | 4.1.1 | | |
+| `@angular/core` | 15.2.x | 16.2.x | 17.3.x | 18.2.x | 19.2.x | 20.3.x | |
+| `@angular/material` | 15.2.x | 16.2.x | 17.3.x | 18.2.x | 19.2.x | 20.2.x | |
+| `@ngrx/store` | 15.4.x | 16.3.x | 17.2.x | 18.1.x | 19.2.x | 20.1.x | |
+| `zone.js` | 0.12.x | 0.13.x | 0.14.x | 0.14.x | 0.15.x | 0.15.x | |
+| `typescript` | 4.9.x | 4.9.x | 5.4.x | 5.4.x | 5.8.x | 5.8.x | |
+| `ngx-image-zoom` | 2.1.0 | 2.1.0 | 2.1.0 | 2.1.0 | 2.1.0 | 2.1.0 | |
+| `ng2-charts` | 4.1.1 | 4.1.1 | 4.1.1 | 4.1.1 | 4.1.1 | 4.1.1 | |
 
 _Paige: Append row after each merge from `05-docs-release-notes.md`._
 
@@ -189,7 +189,31 @@ _Paige: Append row after each merge from `05-docs-release-notes.md`._
 
 ### 5.6 Angular 19 → 20
 
-_Status: Not started._
+| Agent | Artifact | Status |
+|-------|----------|--------|
+| Mary 📊 | [01-analyst-risk-report.md](./versions/v20/01-analyst-risk-report.md) | ✅ |
+| Winston 🏗️ | [02-architect-strategy.md](./versions/v20/02-architect-strategy.md) | ✅ |
+| Amelia 💻 | [03-dev-implementation-log.md](./versions/v20/03-dev-implementation-log.md) | ✅ |
+| Quinn 🧪 | [04-qa-validation-report.md](./versions/v20/04-qa-validation-report.md) | ✅ |
+| Paige 📚 | [05-docs-release-notes.md](./versions/v20/05-docs-release-notes.md) | ✅ |
+
+**Branch / tag:** `migration/angular-20` → `angular-20`
+
+**Key risks (analyst):** Node 20.19+ requirement, `@angular-eslint/prefer-inject`, deprecated `*ngIf`/`*ngFor`, ngx-spinner has no v20 package.
+
+**Strategy (architect):** Co-update `@angular-eslint/schematics@20`; manual NgRx 20 + ngx (spinner **21**); defer application builder and control-flow migration.
+
+**Breaking changes applied:**
+
+- Angular **20.3.x**, Material/CDK **20.2.x**, NgRx **20.1.x**
+- TypeScript **5.8.x**, `moduleResolution: bundler`
+- `@angular-eslint` **20.7.0**, ngx-mask/infinite-scroll **20.x**, ngx-spinner **21.1.0**
+- **Dockerfile:** Node 18 → **Node 20**
+- **ESLint:** `prefer-inject` off (constructor DI retained)
+
+**Validation summary:** `build:prod` ✅ · `test:ci` 28/28 ✅ · `lint` 0 errors ✅
+
+**Release notes:** See [05-docs-release-notes.md](./versions/v20/05-docs-release-notes.md)
 
 ---
 
