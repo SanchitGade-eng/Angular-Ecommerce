@@ -6,9 +6,10 @@ import { ProductService } from '../../../core/services/product.service';
 import { addToCart } from '../../../store/cart/cart.actions';
 
 @Component({
-  selector: 'app-barcode-scanner',
-  templateUrl: './barcode-scanner.component.html',
-  styleUrls: ['./barcode-scanner.component.scss']
+    selector: 'app-barcode-scanner',
+    templateUrl: './barcode-scanner.component.html',
+    styleUrls: ['./barcode-scanner.component.scss'],
+    standalone: false
 })
 export class BarcodeScannerComponent implements OnInit, OnDestroy {
   private reader = new BrowserMultiFormatReader();

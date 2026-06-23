@@ -3,9 +3,10 @@ import { FormGroup } from '@angular/forms';
 import { DynamicFieldConfig, DynamicFormService } from '../services/dynamic-form.service';
 
 @Component({
-  selector: 'app-dynamic-form',
-  templateUrl: './dynamic-form.component.html',
-  styleUrls: ['./dynamic-form.component.scss']
+    selector: 'app-dynamic-form',
+    templateUrl: './dynamic-form.component.html',
+    styleUrls: ['./dynamic-form.component.scss'],
+    standalone: false
 })
 export class DynamicFormComponent implements OnInit, OnChanges {
   @Input() fields: DynamicFieldConfig[] = [];

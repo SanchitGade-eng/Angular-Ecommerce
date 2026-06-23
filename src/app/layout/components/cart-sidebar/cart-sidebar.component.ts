@@ -12,9 +12,10 @@ import {
 } from '../../../store/cart/cart.selectors';
 
 @Component({
-  selector: 'app-cart-sidebar',
-  templateUrl: './cart-sidebar.component.html',
-  styleUrls: ['./cart-sidebar.component.scss']
+    selector: 'app-cart-sidebar',
+    templateUrl: './cart-sidebar.component.html',
+    styleUrls: ['./cart-sidebar.component.scss'],
+    standalone: false
 })
 export class CartSidebarComponent {
   @Output() sidebarClose = new EventEmitter<void>();

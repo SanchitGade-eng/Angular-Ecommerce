@@ -8,9 +8,10 @@ import { loadOrders } from '../../../store/orders/orders.actions';
 import { selectAllOrders } from '../../../store/orders/orders.selectors';
 
 @Component({
-  selector: 'app-orders-dashboard',
-  templateUrl: './orders-dashboard.component.html',
-  styleUrls: ['./orders-dashboard.component.scss']
+    selector: 'app-orders-dashboard',
+    templateUrl: './orders-dashboard.component.html',
+    styleUrls: ['./orders-dashboard.component.scss'],
+    standalone: false
 })
 export class OrdersDashboardComponent implements OnInit, OnDestroy {
   displayedColumns = ['id', 'status', 'total', 'payment', 'createdAt'];

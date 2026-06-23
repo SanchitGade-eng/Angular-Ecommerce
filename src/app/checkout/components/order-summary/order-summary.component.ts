@@ -10,9 +10,10 @@ import {
 } from '../../../store/cart/cart.selectors';
 
 @Component({
-  selector: 'app-order-summary',
-  templateUrl: './order-summary.component.html',
-  styleUrls: ['./order-summary.component.scss']
+    selector: 'app-order-summary',
+    templateUrl: './order-summary.component.html',
+    styleUrls: ['./order-summary.component.scss'],
+    standalone: false
 })
 export class OrderSummaryComponent implements OnInit, OnDestroy {
   @Input() showItems = true;

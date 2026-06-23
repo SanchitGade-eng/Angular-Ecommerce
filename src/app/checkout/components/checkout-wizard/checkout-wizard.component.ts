@@ -9,9 +9,10 @@ import { selectCartItems } from '../../../store/cart/cart.selectors';
 import { placeOrder } from '../../../store/orders/orders.actions';
 
 @Component({
-  selector: 'app-checkout-wizard',
-  templateUrl: './checkout-wizard.component.html',
-  styleUrls: ['./checkout-wizard.component.scss']
+    selector: 'app-checkout-wizard',
+    templateUrl: './checkout-wizard.component.html',
+    styleUrls: ['./checkout-wizard.component.scss'],
+    standalone: false
 })
 export class CheckoutWizardComponent implements OnInit, OnDestroy {
   @ViewChild('stepper') stepper!: MatStepper;

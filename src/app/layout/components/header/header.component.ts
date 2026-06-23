@@ -8,9 +8,10 @@ import { selectCurrentUser, selectIsAuthenticated } from '../../../store/auth/au
 import { selectCartItemCount } from '../../../store/cart/cart.selectors';
 
 @Component({
-  selector: 'app-header',
-  templateUrl: './header.component.html',
-  styleUrls: ['./header.component.scss']
+    selector: 'app-header',
+    templateUrl: './header.component.html',
+    styleUrls: ['./header.component.scss'],
+    standalone: false
 })
 export class HeaderComponent {
   @Output() toggleMenu = new EventEmitter<void>();

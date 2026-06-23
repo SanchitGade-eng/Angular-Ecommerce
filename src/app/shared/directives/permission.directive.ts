@@ -3,7 +3,10 @@ import { Store } from '@ngrx/store';
 import { Subscription } from 'rxjs';
 import { selectCurrentUser } from '../../store/auth/auth.selectors';
 
-@Directive({ selector: '[appPermission]' })
+@Directive({
+    selector: '[appPermission]',
+    standalone: false
+})
 export class PermissionDirective implements OnInit, OnDestroy {
   @Input() appPermission: string[] = [];
   private sub?: Subscription;

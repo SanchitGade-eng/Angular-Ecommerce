@@ -14,8 +14,8 @@
 | First baseline tag | `angular-15-baseline` |
 | Target end state | Angular 21 on `main` |
 | Program guide | [PROGRAM-incremental-migration-15-to-21.md](./PROGRAM-incremental-migration-15-to-21.md) |
-| Last updated | 2026-05-22 |
-| Last merged version | 16 (on branch `migration/angular-16`, pending merge) |
+| Last updated | 2026-05-26 |
+| Last merged version | v19 on `migration/angular-19` (pending merge); v20 on `migration/angular-20` |
 
 ---
 
@@ -50,10 +50,10 @@ Enterprise E-Commerce is a **frontend-only Angular enterprise app** used as a **
 |---------|-----|------------|--------|-------|-------|------|-----------|
 | 15 | `angular-15-baseline` | — | `main` | ✅ | ✅ | ⚠️ ESLint peers | [v15-baseline](./versions/v15-baseline/) |
 | 16 | `angular-16` | _TBD_ | `migration/angular-16` | ✅ | ✅ | ✅ | [v16](./versions/v16/) |
-| 17 | `angular-17` | _TBD_ | `migration/angular-17` | ⏳ | ⏳ | ⏳ | [v17](./versions/v17/) |
-| 18 | `angular-18` | _TBD_ | `migration/angular-18` | ⏳ | ⏳ | ⏳ | [v18](./versions/v18/) |
-| 19 | `angular-19` | _TBD_ | `migration/angular-19` | ⏳ | ⏳ | ⏳ | [v19](./versions/v19/) |
-| 20 | `angular-20` | _TBD_ | `migration/angular-20` | ⏳ | ⏳ | ⏳ | [v20](./versions/v20/) |
+| 17 | `angular-17` | _TBD_ | `migration/angular-17` | ✅ | ✅ | ✅ | [v17](./versions/v17/) |
+| 18 | `angular-18` | _TBD_ | `migration/angular-18` | ✅ | ✅ | ✅ | [v18](./versions/v18/) |
+| 19 | `angular-19` | _TBD_ | `migration/angular-19` | ✅ | ✅ | ✅ | [v19](./versions/v19/) |
+| 20 | `angular-20` | _TBD_ | `migration/angular-20` | ✅ | ✅ | ✅ | [v20](./versions/v20/) |
 | 21 | `angular-21` | _TBD_ | `migration/angular-21` | ⏳ | ⏳ | ⏳ | [v21](./versions/v21/) |
 
 ---
@@ -62,13 +62,13 @@ Enterprise E-Commerce is a **frontend-only Angular enterprise app** used as a **
 
 | Package | v15 | v16 | v17 | v18 | v19 | v20 | v21 |
 |---------|-----|-----|-----|-----|-----|-----|-----|
-| `@angular/core` | 15.2.x | _TBD_ | | | | | |
-| `@angular/material` | 15.2.x | _TBD_ | | | | | |
-| `@ngrx/store` | 15.4.x | _TBD_ | | | | | |
-| `zone.js` | 0.12.x | _TBD_ | | | | | |
-| `typescript` | 4.9.x | _TBD_ | | | | | |
-| `ngx-image-zoom` | 2.1.0 | _TBD_ | | | | | |
-| `ng2-charts` | 4.1.1 | _TBD_ | | | | | |
+| `@angular/core` | 15.2.x | 16.2.x | 17.3.x | 18.2.x | 19.2.x | 20.3.x | |
+| `@angular/material` | 15.2.x | 16.2.x | 17.3.x | 18.2.x | 19.2.x | 20.2.x | |
+| `@ngrx/store` | 15.4.x | 16.3.x | 17.2.x | 18.1.x | 19.2.x | 20.1.x | |
+| `zone.js` | 0.12.x | 0.13.x | 0.14.x | 0.14.x | 0.15.x | 0.15.x | |
+| `typescript` | 4.9.x | 4.9.x | 5.4.x | 5.4.x | 5.8.x | 5.8.x | |
+| `ngx-image-zoom` | 2.1.0 | 2.1.0 | 2.1.0 | 2.1.0 | 2.1.0 | 2.1.0 | |
+| `ng2-charts` | 4.1.1 | 4.1.1 | 4.1.1 | 4.1.1 | 4.1.1 | 4.1.1 | |
 
 _Paige: Append row after each merge from `05-docs-release-notes.md`._
 
@@ -98,43 +98,122 @@ _Paige: Append row after each merge from `05-docs-release-notes.md`._
 |-------|----------|--------|
 | Mary 📊 | [01-analyst-risk-report.md](./versions/v16/01-analyst-risk-report.md) | ✅ Draft |
 | Winston 🏗️ | [02-architect-strategy.md](./versions/v16/02-architect-strategy.md) | ✅ Draft |
-| Amelia 💻 | [03-dev-implementation-log.md](./versions/v16/03-dev-implementation-log.md) | ⏳ |
-| Quinn 🧪 | [04-qa-validation-report.md](./versions/v16/04-qa-validation-report.md) | ⏳ |
-| Paige 📚 | [05-docs-release-notes.md](./versions/v16/05-docs-release-notes.md) | ⏳ |
+| Amelia 💻 | [03-dev-implementation-log.md](./versions/v16/03-dev-implementation-log.md) | ✅ |
+| Quinn 🧪 | [04-qa-validation-report.md](./versions/v16/04-qa-validation-report.md) | ✅ |
+| Paige 📚 | [05-docs-release-notes.md](./versions/v16/05-docs-release-notes.md) | ✅ |
 
 **Key risks (analyst):** ngx-image-zoom, ng2-charts, ngx-* v16 alignment, ESLint 8, zone.js 0.13.
 
-**Strategy (architect):** Six phased PRs; spike image zoom; defer standalone/Jest.
+**Strategy (architect):** Six phased PRs; co-update `@angular-eslint@16` with CLI; defer standalone/Jest.
 
-**Breaking changes applied:** _TBD after dev_
+**Breaking changes applied:** Angular 16.2, Material 16, NgRx/ngx 16, ESLint 8, zone 0.13; `sidebarClose`, test HTTP flush fixes.
 
-**Validation summary:** _TBD after QA_
+**Validation summary:** `build:prod` ✅ · `test:ci` 28/28 ✅ · `lint` 0 errors ✅
 
-**Release notes:** _TBD after docs_
+**Release notes:** See [versions/v16/05-docs-release-notes.md](./versions/v16/05-docs-release-notes.md)
 
 ---
 
 ### 5.3 Angular 16 → 17
 
-_Status: Not started. Template in [versions/v17/README.md](./versions/v17/README.md)._
+| Agent | Artifact | Status |
+|-------|----------|--------|
+| Mary 📊 | [01-analyst-risk-report.md](./versions/v17/01-analyst-risk-report.md) | ✅ |
+| Winston 🏗️ | [02-architect-strategy.md](./versions/v17/02-architect-strategy.md) | ✅ |
+| Amelia 💻 | [03-dev-implementation-log.md](./versions/v17/03-dev-implementation-log.md) | ✅ |
+| Quinn 🧪 | [04-qa-validation-report.md](./versions/v17/04-qa-validation-report.md) | ✅ |
+| Paige 📚 | [05-docs-release-notes.md](./versions/v17/05-docs-release-notes.md) | ✅ |
+
+**Branch / tag:** `migration/angular-17` → `angular-17`  
+**PR:** https://github.com/SanchitGade-eng/Angular-Ecommerce/pull/new/migration/angular-17
+
+**Key risks (analyst):** @angular-eslint peer lock (same as 15→16), TypeScript 5.4 + zone.js 0.14, ngx/NgRx v17 alignment.
+
+**Strategy (architect):** Co-update `@angular-eslint/schematics@17` with core/cli; manual NgRx 17; defer application builder and control-flow migration.
+
+**Breaking changes applied:**
+
+- Angular **17.3.x**, Material **17.3.x**, NgRx **17.2.x**
+- TypeScript **4.9 → 5.4.5**, zone.js **0.13 → 0.14.10**
+- `@angular-eslint` **17.5.3**, ngx-spinner/mask/infinite-scroll **17.x**
+- Lint fixes: `sidebarClose` output, header async badge; HTTP test specs stabilized
+
+**Validation summary:** `build:prod` ✅ · `test:ci` 28/28 ✅ · `lint` 0 errors ✅
+
+**Release notes:** See [05-docs-release-notes.md](./versions/v17/05-docs-release-notes.md)
 
 ---
 
 ### 5.4 Angular 17 → 18
 
-_Status: Not started._
+| Agent | Artifact | Status |
+|-------|----------|--------|
+| Mary 📊 | [01-analyst-risk-report.md](./versions/v18/01-analyst-risk-report.md) | ✅ |
+| Winston 🏗️ | [02-architect-strategy.md](./versions/v18/02-architect-strategy.md) | ✅ |
+| Amelia 💻 | [03-dev-implementation-log.md](./versions/v18/03-dev-implementation-log.md) | ✅ |
+| Quinn 🧪 | [04-qa-validation-report.md](./versions/v18/04-qa-validation-report.md) | ✅ |
+| Paige 📚 | [05-docs-release-notes.md](./versions/v18/05-docs-release-notes.md) | ✅ |
+
+**Key changes:** Material M2 SCSS namespaces (`m2-define-palette`), HTTP `provideHttpClient`, @typescript-eslint 7.x for ESLint 18.
 
 ---
 
 ### 5.5 Angular 18 → 19
 
-_Status: Not started._
+| Agent | Artifact | Status |
+|-------|----------|--------|
+| Mary 📊 | [01-analyst-risk-report.md](./versions/v19/01-analyst-risk-report.md) | ✅ |
+| Winston 🏗️ | [02-architect-strategy.md](./versions/v19/02-architect-strategy.md) | ✅ |
+| Amelia 💻 | [03-dev-implementation-log.md](./versions/v19/03-dev-implementation-log.md) | ✅ |
+| Quinn 🧪 | [04-qa-validation-report.md](./versions/v19/04-qa-validation-report.md) | ✅ |
+| Paige 📚 | [05-docs-release-notes.md](./versions/v19/05-docs-release-notes.md) | ✅ |
+
+**Branch / tag:** `migration/angular-19` → `angular-19`
+
+**Key risks (analyst):** standalone-by-default (`standalone: false` on NgModule members), TypeScript 5.5+, `@angular-eslint/prefer-standalone`, fakeAsync timing.
+
+**Strategy (architect):** Co-update `@angular-eslint/schematics@19`; let v19 schematic add `standalone: false`; disable `prefer-standalone` in ESLint; defer application builder.
+
+**Breaking changes applied:**
+
+- Angular **19.2.x**, Material/CDK **19.2.x**, NgRx **19.2.x**
+- TypeScript **5.4 → 5.8.3**, zone.js **0.14 → 0.15.1**
+- `@angular-eslint` **19.8.1**, ngx-spinner/mask/infinite-scroll **19.x**
+- **36 files:** `standalone: false` on all NgModule declarations
+
+**Validation summary:** `build:prod` ✅ · `test:ci` 28/28 ✅ · `lint` 0 errors ✅
+
+**Release notes:** See [05-docs-release-notes.md](./versions/v19/05-docs-release-notes.md)
 
 ---
 
 ### 5.6 Angular 19 → 20
 
-_Status: Not started._
+| Agent | Artifact | Status |
+|-------|----------|--------|
+| Mary 📊 | [01-analyst-risk-report.md](./versions/v20/01-analyst-risk-report.md) | ✅ |
+| Winston 🏗️ | [02-architect-strategy.md](./versions/v20/02-architect-strategy.md) | ✅ |
+| Amelia 💻 | [03-dev-implementation-log.md](./versions/v20/03-dev-implementation-log.md) | ✅ |
+| Quinn 🧪 | [04-qa-validation-report.md](./versions/v20/04-qa-validation-report.md) | ✅ |
+| Paige 📚 | [05-docs-release-notes.md](./versions/v20/05-docs-release-notes.md) | ✅ |
+
+**Branch / tag:** `migration/angular-20` → `angular-20`
+
+**Key risks (analyst):** Node 20.19+ requirement, `@angular-eslint/prefer-inject`, deprecated `*ngIf`/`*ngFor`, ngx-spinner has no v20 package.
+
+**Strategy (architect):** Co-update `@angular-eslint/schematics@20`; manual NgRx 20 + ngx (spinner **21**); defer application builder and control-flow migration.
+
+**Breaking changes applied:**
+
+- Angular **20.3.x**, Material/CDK **20.2.x**, NgRx **20.1.x**
+- TypeScript **5.8.x**, `moduleResolution: bundler`
+- `@angular-eslint` **20.7.0**, ngx-mask/infinite-scroll **20.x**, ngx-spinner **21.1.0**
+- **Dockerfile:** Node 18 → **Node 20**
+- **ESLint:** `prefer-inject` off (constructor DI retained)
+
+**Validation summary:** `build:prod` ✅ · `test:ci` 28/28 ✅ · `lint` 0 errors ✅
+
+**Release notes:** See [05-docs-release-notes.md](./versions/v20/05-docs-release-notes.md)
 
 ---
 

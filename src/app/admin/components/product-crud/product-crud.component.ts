@@ -11,9 +11,10 @@ import { loadProducts } from '../../../store/products/products.actions';
 import { selectProductList } from '../../../store/products/products.selectors';
 
 @Component({
-  selector: 'app-product-crud',
-  templateUrl: './product-crud.component.html',
-  styleUrls: ['./product-crud.component.scss']
+    selector: 'app-product-crud',
+    templateUrl: './product-crud.component.html',
+    styleUrls: ['./product-crud.component.scss'],
+    standalone: false
 })
 export class ProductCrudComponent implements OnInit, OnDestroy {
   displayedColumns = ['sku', 'name', 'category', 'price', 'stock', 'actions'];

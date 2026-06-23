@@ -9,9 +9,10 @@ export interface PaymentModalData {
 }
 
 @Component({
-  selector: 'app-payment-modal',
-  templateUrl: './payment-modal.component.html',
-  styleUrls: ['./payment-modal.component.scss']
+    selector: 'app-payment-modal',
+    templateUrl: './payment-modal.component.html',
+    styleUrls: ['./payment-modal.component.scss'],
+    standalone: false
 })
 export class PaymentModalComponent implements OnInit, OnDestroy {
   loading = false;
